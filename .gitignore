@@ -1,14 +1,15 @@
 target/
 
-# Eclipse
+# Local settings and secrets
+.env
+
+# IDEs
 .settings/
 .classpath
 .project
-
-# NetBeans
-nb-configuration.xml
-nbactions.xml
-
-# IntelliJ
+.factorypath
 .idea/
 *.iml
+.vscode/
+
+*.bak
