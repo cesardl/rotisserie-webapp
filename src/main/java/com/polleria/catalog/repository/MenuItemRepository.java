@@ -1,0 +1,13 @@
+package com.polleria.catalog.repository;
+
+import com.polleria.catalog.model.MenuItem;
+import java.util.List;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {
+
+    /** The variants come loaded, including the inactive ones. */
+    @EntityGraph(attributePaths = "variants")
+    List<MenuItem> findByActiveTrueAndCategoryActiveTrueOrderByDisplayOrderAscNameAsc();
+}

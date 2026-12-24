@@ -23,7 +23,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(IntegrationTest.Containers.class)
-@Sql(statements = "TRUNCATE app_user RESTART IDENTITY CASCADE")
+@Sql(statements = "TRUNCATE app_user, menu_category RESTART IDENTITY CASCADE")
 public @interface IntegrationTest {
 
     @TestConfiguration(proxyBeanMethods = false)
