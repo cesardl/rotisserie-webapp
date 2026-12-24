@@ -32,6 +32,18 @@ public class MenuItemVariant {
     protected MenuItemVariant() {
     }
 
+    public MenuItemVariant(MenuItem item) {
+        this.item = item;
+    }
+
+    /** Orders already placed keep the price that they were sold at. */
+    public void update(String name, String description, BigDecimal price, boolean active) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.active = active;
+    }
+
     public Long getId() {
         return id;
     }

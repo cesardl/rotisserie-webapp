@@ -7,6 +7,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {
 
+    @EntityGraph(attributePaths = "variants")
+    List<MenuItem> findAllByOrderByDisplayOrderAscNameAsc();
+
     /** The variants come loaded, including the inactive ones. */
     @EntityGraph(attributePaths = "variants")
     List<MenuItem> findByActiveTrueAndCategoryActiveTrueOrderByDisplayOrderAscNameAsc();

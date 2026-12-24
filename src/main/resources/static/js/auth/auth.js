@@ -16,9 +16,14 @@ export function logOut() {
     return api.postForm('/api/auth/logout', {});
 }
 
-/** Where people continue after logging in: at their order, if they had started one. */
-export function goToStart() {
-    location.assign(cart.lines().length > 0 ? '/#pedido' : '/');
+/** Where people continue after logging in. Customers return to their order, if they had started one. */
+export async function goToStart() {
+    const { role } = await api.get('/api/auth/session');
+    if (role === 'ADMIN') {
+        location.assign('/admin/products.html');
+    } else {
+        location.assign(cart.lines().length > 0 ? '/#pedido' : '/');
+    }
 }
 
 /** Sends people away from a page that is not for them. The server decides what they can really do. */

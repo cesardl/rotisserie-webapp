@@ -7,5 +7,5 @@ showLayout();
 onSubmit(document.getElementById('register'), async registration => {
     await register(registration);
     await logIn(registration.email, registration.password);
-    goToStart();
+    await goToStart();
 });

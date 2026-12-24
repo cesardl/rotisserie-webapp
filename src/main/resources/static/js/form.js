@@ -1,8 +1,8 @@
 import { ApiError } from './api/api-client.js';
 
 /**
- * Runs an action when the form is submitted, once at a time. The action receives the values: text is
- * trimmed, except passwords, and null when empty. Server messages are shown next to their field, and
+ * Runs an action when the form is submitted, once at a time. The action receives the values by name:
+ * text is trimmed, except passwords, and null when empty. Server messages are shown next to their field, and
  * the general one in the form's element with role "alert".
  */
 export function onSubmit(form, action) {
@@ -32,10 +32,21 @@ export function onSubmit(form, action) {
 
 function valuesOf(form) {
     const values = {};
-    for (const [name, value] of new FormData(form)) {
-        values[name] = (form.elements[name].type === 'password' ? value : value.trim()) || null;
+    for (const field of form.elements) {
+        if (field.name) {
+            values[field.name] = valueOf(field);
+        }
     }
     return values;
+}
+
+function valueOf({ type, value, checked }) {
+    switch (type) {
+        case 'checkbox': return checked;
+        case 'number': return value === '' ? null : Number(value);
+        case 'password': return value || null;
+        default: return value.trim() || null;
+    }
 }
 
 /** Each message goes to the element with "data-error-for" and the name of the field. */

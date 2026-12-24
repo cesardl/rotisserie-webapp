@@ -6,5 +6,5 @@ showLayout();
 
 onSubmit(document.getElementById('login'), async ({ email, password }) => {
     await logIn(email ?? '', password ?? '');
-    goToStart();
+    await goToStart();
 });

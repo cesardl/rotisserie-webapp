@@ -17,6 +17,8 @@
 
     --bs-body-font-family: Rubik, system-ui, sans-serif;
     --bs-body-color: var(--carbon);
+    --bs-link-color: var(--huacatay);
+    --bs-link-hover-color: var(--huacatay-dark);
     --bs-link-color-rgb: 31, 107, 58;
     --bs-link-hover-color-rgb: 23, 82, 44;
     --bs-border-color: var(--line);
@@ -436,4 +438,83 @@ label.price-row:hover {
 
 .narrow {
     max-width: 30rem;
+}
+
+/* ---------- Administration */
+
+.status {
+    min-height: 1.5rem;
+    color: var(--huacatay);
+    font-weight: 600;
+}
+
+.admin-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-actions {
+    display: flex;
+    gap: .5rem;
+}
+
+.admin-actions .btn {
+    min-width: 5rem;
+}
+
+@media (max-width: 575.98px) {
+    .admin-actions {
+        flex-basis: 100%;
+    }
+}
+
+.admin-product {
+    display: grid;
+    gap: .5rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.admin-product img {
+    width: 100%;
+    max-width: 10rem;
+    aspect-ratio: 8 / 5;
+    border-radius: .6rem;
+    object-fit: cover;
+    background: var(--aji-soft);
+}
+
+.hidden-mark {
+    padding: .15rem .5rem;
+    border-radius: .3rem;
+    background: var(--carbon);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: middle;
+}
+
+.form-dialog {
+    width: min(34rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 1rem;
+}
+
+.form-dialog::backdrop {
+    background: rgb(42 38 34 / .6);
+}
+
+.form-dialog h2 {
+    margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .admin-product {
+        grid-template-columns: 10rem 1fr;
+    }
 }

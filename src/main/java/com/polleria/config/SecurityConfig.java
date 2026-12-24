@@ -35,7 +35,7 @@ class SecurityConfig {
                 .authorizeHttpRequests(requests -> requests
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         // The pages hold no data: what each person can do is decided by the API below.
-                        .requestMatchers(HttpMethod.GET, "/", "/*.html", "/css/**", "/js/**", "/img/**",
+                        .requestMatchers(HttpMethod.GET, "/", "/*.html", "/admin/*.html", "/css/**", "/js/**", "/img/**",
                                 "/webjars/**", "/v3/api-docs/**", "/swagger-ui/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/session", "/api/catalog/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/customers").permitAll()

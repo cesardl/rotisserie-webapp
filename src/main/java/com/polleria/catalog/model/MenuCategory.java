@@ -20,7 +20,14 @@ public class MenuCategory {
 
     private boolean active;
 
-    protected MenuCategory() {
+    public MenuCategory() {
+    }
+
+    public void update(String name, String description, int displayOrder, boolean active) {
+        this.name = name;
+        this.description = description;
+        this.displayOrder = displayOrder;
+        this.active = active;
     }
 
     public Long getId() {

@@ -38,7 +38,17 @@ public class MenuItem {
     @OrderBy("price, id")
     private List<MenuItemVariant> variants = new ArrayList<>();
 
-    protected MenuItem() {
+    public MenuItem() {
+    }
+
+    public void update(MenuCategory category, String name, String description, String imageUrl, int displayOrder,
+            boolean active) {
+        this.category = category;
+        this.name = name;
+        this.description = description;
+        this.imageUrl = imageUrl;
+        this.displayOrder = displayOrder;
+        this.active = active;
     }
 
     public Long getId() {

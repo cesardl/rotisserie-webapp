@@ -3,7 +3,7 @@ import { cart } from './cart/cart.js';
 import { el } from './dom.js';
 
 const LINKS = {
-    ADMIN: [],
+    ADMIN: [['/admin/products.html', 'Productos'], ['/admin/categories.html', 'Categorías']],
     CUSTOMER: [['/orders.html', 'Mis pedidos']],
     ANONYMOUS: [['/login.html', 'Ingresar'], ['/register.html', 'Crear cuenta']],
 };
