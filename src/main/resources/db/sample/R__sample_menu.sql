@@ -16,16 +16,16 @@ FROM (VALUES
     ('Pollos a la brasa', 'Pollo a la brasa', 'Nuestra receta de la casa, con papas fritas, ensalada fresca y todas las cremas.', '/img/menu/pollo.svg', 1),
     ('Pollos a la brasa', 'Mostrito', 'Un cuarto de pollo a la brasa sobre arroz chaufa, con papas fritas.', '/img/menu/mostrito.svg', 2),
     ('Combos familiares', 'Combo familiar', 'Un pollo entero con papas familiares, ensalada y gaseosa de 1,5 litros.', '/img/menu/combo.svg', 1),
-    ('Combos familiares', 'Combo dúo', 'Medio pollo con papas, ensalada y dos bebidas personales.', '/img/menu/combo.svg', 2),
-    ('Parrillas', 'Anticuchos', 'Dos palitos marinados en ají panca, con papa dorada y choclo.', '/img/menu/parrilla.svg', 1),
-    ('Parrillas', 'Brochetas', 'Dos brochetas con pimiento y cebolla, acompañadas de papas fritas.', '/img/menu/parrilla.svg', 2),
-    ('Parrillas', 'Mollejitas', 'Doradas a la parrilla, acompañadas de papas fritas.', '/img/menu/parrilla.svg', 3),
-    ('Parrillas', 'Chorizos', 'Dos chorizos parrilleros con papas fritas y chimichurri.', '/img/menu/parrilla.svg', 4),
+    ('Combos familiares', 'Combo dúo', 'Medio pollo con papas, ensalada y dos bebidas personales.', '/img/menu/combo-duo.svg', 2),
+    ('Parrillas', 'Anticuchos', 'Dos palitos marinados en ají panca, con papa dorada y choclo.', '/img/menu/anticuchos.svg', 1),
+    ('Parrillas', 'Brochetas', 'Dos brochetas con pimiento y cebolla, acompañadas de papas fritas.', '/img/menu/brochetas.svg', 2),
+    ('Parrillas', 'Mollejitas', 'Doradas a la parrilla, acompañadas de papas fritas.', '/img/menu/mollejitas.svg', 3),
+    ('Parrillas', 'Chorizos', 'Dos chorizos parrilleros con papas fritas y chimichurri.', '/img/menu/chorizos.svg', 4),
     ('Acompañamientos', 'Papas fritas', 'Papa amarilla, cortada y frita al momento.', '/img/menu/papas.svg', 1),
     ('Acompañamientos', 'Ensalada mixta', 'Lechuga, tomate, pepino, palta y vinagreta de la casa.', '/img/menu/ensalada.svg', 2),
     ('Acompañamientos', 'Arroz chaufa', 'Salteado al wok con cebollita china y tortilla de huevo.', '/img/menu/arroz.svg', 3),
-    ('Bebidas', 'Inka Kola', 'La bebida de sabor nacional.', '/img/menu/bebida.svg', 1),
-    ('Bebidas', 'Coca-Cola', 'La clásica, bien helada.', '/img/menu/bebida.svg', 2),
+    ('Bebidas', 'Inka Kola', 'La bebida de sabor nacional.', '/img/menu/inka-kola.svg', 1),
+    ('Bebidas', 'Coca-Cola', 'La clásica, bien helada.', '/img/menu/coca-cola.svg', 2),
     ('Bebidas', 'Chicha morada', 'Hecha en casa con maíz morado, piña y limón.', '/img/menu/chicha.svg', 3)
 ) AS s (category, name, description, image_url, display_order)
 JOIN menu_category c ON c.name = s.category
