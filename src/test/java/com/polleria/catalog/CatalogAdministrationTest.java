@@ -1,6 +1,5 @@
 package com.polleria.catalog;
 
-import static com.polleria.Accounts.PASSWORD;
 import static com.polleria.Csrf.csrf;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
@@ -23,7 +22,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -43,16 +41,12 @@ class CatalogAdministrationTest {
 
     @Autowired
     private MockMvc mvc;
-    @Autowired
-    private JdbcClient jdbc;
 
     private MockHttpSession admin;
 
     @BeforeEach
     void logInAsAdministrator() throws Exception {
-        Accounts.register(mvc, "admin@example.com");
-        jdbc.sql("UPDATE app_user SET role_id = (SELECT id FROM role WHERE name = 'ADMIN')").update();
-        admin = Accounts.session(mvc, "admin@example.com");
+        admin = Accounts.administrator(mvc, "admin@example.com");
     }
 
     @Test

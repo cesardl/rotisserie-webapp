@@ -5,9 +5,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 /** Accounts for tests, created and used through the API. */
 public final class Accounts {
@@ -31,6 +33,16 @@ public final class Accounts {
     /** Returns the session of a new customer. */
     public static MockHttpSession customer(MockMvc mvc, String email) throws Exception {
         register(mvc, email).andExpect(status().isCreated());
+        return session(mvc, email);
+    }
+
+    /** Returns the session of a new administrator. The role is set in the database: the API cannot do it. */
+    public static MockHttpSession administrator(MockMvc mvc, String email) throws Exception {
+        register(mvc, email).andExpect(status().isCreated());
+        WebApplicationContextUtils.getRequiredWebApplicationContext(mvc.getDispatcherServlet().getServletContext())
+                .getBean(JdbcClient.class)
+                .sql("UPDATE app_user SET role_id = (SELECT id FROM role WHERE name = 'ADMIN') WHERE email = ?")
+                .param(email).update();
         return session(mvc, email);
     }
 

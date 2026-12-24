@@ -20,6 +20,8 @@
 
     <properties>
         <java.version>21</java.version>
+        <!-- Tests spend their time starting up, which this makes about twice as fast. -->
+        <argLine>-XX:TieredStopAtLevel=1</argLine>
         <bootstrap.version>5.3.8</bootstrap.version>
         <rubik.version>5.0.19</rubik.version>
         <springdoc.version>3.3.1</springdoc.version>
