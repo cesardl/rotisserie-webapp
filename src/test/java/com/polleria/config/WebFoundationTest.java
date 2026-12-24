@@ -26,7 +26,7 @@ class WebFoundationTest {
         mvc.perform(get("/api/anything"))
                 .andExpect(status().isUnauthorized())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
-                .andExpect(jsonPath("$.detail").value("Inicie sesión para continuar."));
+                .andExpect(jsonPath("$.detail").value("Inicia sesión para continuar."));
     }
 
     @Test

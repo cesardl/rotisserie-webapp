@@ -2,10 +2,13 @@ package com.polleria.catalog.service;
 
 import com.polleria.catalog.dto.CategoryView;
 import com.polleria.catalog.dto.MenuItemView;
+import com.polleria.catalog.dto.SellableVariant;
 import com.polleria.catalog.model.MenuItem;
 import com.polleria.catalog.model.MenuItemVariant;
 import com.polleria.catalog.repository.MenuCategoryRepository;
 import com.polleria.catalog.repository.MenuItemRepository;
+import com.polleria.catalog.repository.MenuItemVariantRepository;
+import java.util.Collection;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,10 +20,12 @@ public class MenuService {
 
     private final MenuCategoryRepository categories;
     private final MenuItemRepository items;
+    private final MenuItemVariantRepository variants;
 
-    MenuService(MenuCategoryRepository categories, MenuItemRepository items) {
+    MenuService(MenuCategoryRepository categories, MenuItemRepository items, MenuItemVariantRepository variants) {
         this.categories = categories;
         this.items = items;
+        this.variants = variants;
     }
 
     public List<CategoryView> categories() {
@@ -34,6 +39,11 @@ public class MenuService {
                 .map(MenuService::view)
                 .filter(item -> !item.variants().isEmpty())
                 .toList();
+    }
+
+    /** Returns the current price of each variant, without those that are not on the menu. */
+    public List<SellableVariant> sellableVariants(Collection<Long> ids) {
+        return variants.findSellable(ids);
     }
 
     private static MenuItemView view(MenuItem item) {

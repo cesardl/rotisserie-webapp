@@ -22,7 +22,7 @@ export function onSubmit(form, action) {
                 alert.textContent = error.message;
             } else {
                 console.error(error);
-                alert.textContent = 'No se pudo conectar con el servidor. Inténtelo nuevamente.';
+                alert.textContent = 'No se pudo conectar con el servidor. Inténtalo de nuevo.';
             }
         } finally {
             button.disabled = false;

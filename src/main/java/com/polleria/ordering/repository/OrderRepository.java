@@ -1,0 +1,15 @@
+package com.polleria.ordering.repository;
+
+import com.polleria.ordering.model.Order;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+
+    List<Order> findByCustomerIdOrderByIdDesc(Long customerId);
+
+    @EntityGraph(attributePaths = "items")
+    Optional<Order> findByIdAndCustomerId(Long id, Long customerId);
+}

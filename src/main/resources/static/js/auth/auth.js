@@ -1,4 +1,5 @@
 import { api } from '../api/api-client.js';
+import { cart } from '../cart/cart.js';
 
 /** Resolves to { role, email }: "ADMIN", "CUSTOMER", or null when nobody is signed in. */
 export const session = api.get('/api/auth/session');
@@ -13,6 +14,11 @@ export function register(registration) {
 
 export function logOut() {
     return api.postForm('/api/auth/logout', {});
+}
+
+/** Where people continue after logging in: at their order, if they had started one. */
+export function goToStart() {
+    location.assign(cart.lines().length > 0 ? '/#pedido' : '/');
 }
 
 /** Sends people away from a page that is not for them. The server decides what they can really do. */

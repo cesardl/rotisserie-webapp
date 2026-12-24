@@ -7,6 +7,7 @@
     <link rel="icon" href="/img/favicon.svg">
     <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/styles.css">
+    <script defer src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="/js/home.js"></script>
 </head>
 <body>
@@ -28,6 +29,23 @@
         <div id="menu-content"><p>Cargando la carta…</p></div>
     </section>
 </main>
+<button id="cart-open" type="button" class="btn btn-primary btn-lg cart-open" data-bs-toggle="offcanvas" data-bs-target="#cart" hidden></button>
+<p id="cart-status" role="status" class="visually-hidden"></p>
+<aside id="cart" class="offcanvas offcanvas-end" tabindex="-1" aria-labelledby="cart-title">
+    <div class="offcanvas-header">
+        <h2 id="cart-title" class="mb-0">Tu pedido</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p id="cart-empty">Tu pedido está vacío. Elige algo de la carta.</p>
+        <ul id="cart-lines" class="list-unstyled"></ul>
+    </div>
+    <div id="cart-footer" class="cart-footer">
+        <p class="d-flex justify-content-between fs-4 mb-2">Total <span id="cart-total" class="price"></span></p>
+        <p id="cart-notice" role="alert" class="text-danger"></p>
+        <button id="cart-send" type="button" class="btn btn-primary btn-lg w-100">Enviar pedido</button>
+    </div>
+</aside>
 <footer id="site-footer" class="site-footer"></footer>
 <noscript><p class="container">Esta página necesita JavaScript.</p></noscript>
 </body>

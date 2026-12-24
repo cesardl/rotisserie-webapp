@@ -1,7 +1,7 @@
 /** An answer other than success. "errors" holds one message per invalid field, if any. */
 export class ApiError extends Error {
     constructor(status, problem) {
-        super(problem.detail ?? 'No se pudo completar la operación. Inténtelo nuevamente.');
+        super(problem.detail ?? 'No se pudo completar la operación. Inténtalo de nuevo.');
         this.status = status;
         this.errors = problem.errors ?? {};
     }

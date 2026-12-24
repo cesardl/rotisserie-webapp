@@ -82,7 +82,7 @@ class SessionTest {
 
         mvc.perform(get("/api/admin/anything").session(customer))
                 .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.detail").value("No tiene permiso para esta operación."));
+                .andExpect(jsonPath("$.detail").value("No tienes permiso para esta operación."));
         mvc.perform(get("/api/admin/anything")).andExpect(status().isUnauthorized());
     }
 }

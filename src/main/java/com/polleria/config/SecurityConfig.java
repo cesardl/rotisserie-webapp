@@ -39,7 +39,7 @@ class SecurityConfig {
                                 "/webjars/**", "/v3/api-docs/**", "/swagger-ui/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/session", "/api/catalog/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/customers").permitAll()
-                        .requestMatchers("/api/customers/**").hasRole("CUSTOMER")
+                        .requestMatchers("/api/customers/**", "/api/orders/**").hasRole("CUSTOMER")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 // Form fields "username", which is the email, and "password".

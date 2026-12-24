@@ -29,7 +29,7 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException exception,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         var problem = exception.getBody();
-        problem.setDetail("Revise los datos ingresados.");
+        problem.setDetail("Revisa los datos ingresados.");
         problem.setProperty("errors", exception.getFieldErrors().stream()
                 .collect(Collectors.toMap(FieldError::getField, FieldError::getDefaultMessage,
                         (first, second) -> first)));
@@ -48,7 +48,7 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler
     ProblemDetail loginRequired(InsufficientAuthenticationException exception) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Inicie sesión para continuar.");
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Inicia sesión para continuar.");
     }
 
     /** The same answer for an unknown email, a wrong password and a disabled account. */
@@ -59,13 +59,13 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler
     ProblemDetail accessDenied(AccessDeniedException exception) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "No tiene permiso para esta operación.");
+        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "No tienes permiso para esta operación.");
     }
 
     @ExceptionHandler
     ProblemDetail unexpected(Exception exception) {
         LOG.error("Unexpected error", exception);
         return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR,
-                "Ocurrió un error inesperado. Inténtelo nuevamente.");
+                "Ocurrió un error inesperado. Inténtalo de nuevo.");
     }
 }

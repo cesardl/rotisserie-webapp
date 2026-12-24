@@ -1,9 +1,10 @@
 import { logOut, session } from './auth/auth.js';
+import { cart } from './cart/cart.js';
 import { el } from './dom.js';
 
 const LINKS = {
     ADMIN: [],
-    CUSTOMER: [],
+    CUSTOMER: [['/orders.html', 'Mis pedidos']],
     ANONYMOUS: [['/login.html', 'Ingresar'], ['/register.html', 'Crear cuenta']],
 };
 
@@ -32,5 +33,6 @@ function link(href, text) {
 
 async function leave() {
     await logOut();
+    cart.clear();
     location.assign('/');
 }
