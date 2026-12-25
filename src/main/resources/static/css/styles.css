@@ -372,9 +372,9 @@ label.price-row:hover {
 }
 
 .order summary {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: .25rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
     padding: 1rem 0;
     cursor: pointer;
 }
@@ -391,6 +391,7 @@ label.price-row:hover {
 }
 
 .order-number {
+    flex-basis: 100%;
     font-size: 1.2rem;
     font-weight: 700;
 }
@@ -408,6 +409,7 @@ label.price-row:hover {
 
 @media (min-width: 768px) {
     .order summary {
+        display: grid;
         grid-template-columns: 9rem 1fr auto 7rem 6rem;
         align-items: baseline;
     }
