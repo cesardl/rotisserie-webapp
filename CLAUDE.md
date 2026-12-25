@@ -43,5 +43,5 @@ and `docs/adr/` have the rest. What matters most when changing code:
 - Schema changes are new `V<n>__*.sql` files. Hibernate validates the schema at startup, so entities must match.
 - Pages cannot have inline scripts or styles: the Content Security Policy blocks them. Create elements with `el()` from
   `js/dom.js`, and call the API only through `js/api/api-client.js`.
-- Integration tests use `@IntegrationTest`, `Accounts` for sessions, and `csrf()` from `com.polleria.Csrf`, not the one from
-  Spring Security. Tables are emptied before each test, so ids start at 1.
+- Integration tests use `@IntegrationTest`, `Accounts` for sessions, and `csrf()` from
+  `org.sanmarcux.polleria.Csrf`, not the one from Spring Security. Tables are emptied before each test, so ids start at 1.
