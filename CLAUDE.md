@@ -10,12 +10,16 @@ PostgreSQL, Flyway, and static pages with Bootstrap 5 and JavaScript modules.
 Docker must be running for both the application and the tests.
 
 ```powershell
-mvn spring-boot:run     # http://localhost:8080; needs .env (copy .env.example), starts compose.yaml, loads the sample menu
+mvn spring-boot:run     # http://localhost:8286; needs .env (copy .env.example), starts compose.yaml, loads the sample menu
 mvn test                # own PostgreSQL through Testcontainers
 mvn test "-Dtest=OrderTest"
 mvn test "-Dtest=OrderTest#calculatesTheSubtotalsAndTheTotal"
 mvn package             # target/polleria.jar
+docker compose --profile app up -d --build --wait   # that JAR in the container polleria-app, also on 8286
 ```
+
+- Port 8286 is for `mvn spring-boot:run` or the container, not both at once. The Nginx gateway, kept outside this
+  repository, serves it as https://rotisserie.lab.cesardl.dev, so changing the port means changing the gateway too.
 
 - To see changes in `static/` without restarting: `mvn spring-boot:run "-Dspring-boot.run.addResources=true"`.
 - Stop the application before running the tests: together they are much slower.

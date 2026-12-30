@@ -53,6 +53,8 @@ to notify an order, that is the moment to extract an interface.
 - Every POST and PUT carries a CSRF token.
 - Passwords are stored with bcrypt. A wrong password and an unknown email get the same answer.
 - The Content Security Policy only allows the application's own scripts and styles. Inline ones do not run.
+- The application speaks plain HTTP. In development and in the container only this computer can reach it, and other devices
+  come in over HTTPS through an Nginx gateway, kept outside this repository, whose `X-Forwarded-Proto` header it trusts.
 - There is no limit on login attempts yet. Add one, in the proxy or here, before opening the site to the Internet.
 
 ## Orders and prices

@@ -1,6 +1,6 @@
 # API
 
-The full description of each field is generated from the code: <http://localhost:8080/swagger-ui/index.html>, or as
+The full description of each field is generated from the code: <http://localhost:8286/swagger-ui/index.html>, or as
 OpenAPI at `/v3/api-docs`. To try the protected operations there, sign in on `/login.html` first, in the same browser.
 
 | Method and path | Who | Purpose |

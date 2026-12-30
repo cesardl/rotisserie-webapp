@@ -27,11 +27,29 @@ You need JDK 21, Maven 3.6.3 or later, and Docker running.
    mvn spring-boot:run
    ```
 
-3. Open <http://localhost:8080>. Sign in as the administrator with the email and password from `.env`, or create a
+3. Open <http://localhost:8286>. Sign in as the administrator with the email and password from `.env`, or create a
    customer account on the page.
 
 The database runs in the container `polleria-postgres` and keeps running after the application stops. `docker compose stop`
 stops it. `docker compose down -v` deletes it with all its data.
+
+### In Docker
+
+The same application, packaged and in a container, with the same database:
+
+```powershell
+mvn package
+docker compose --profile app up -d --build --wait
+```
+
+It uses the port of `mvn spring-boot:run`, so stop one before starting the other: `docker compose stop app`. It does not
+start by itself after a reboot; the second command starts it again.
+
+### From other devices
+
+Port 8286 only accepts connections from this computer. Other devices in the Tailscale network open
+<https://rotisserie.lab.cesardl.dev>. HTTPS comes from the Nginx gateway, kept outside this repository, which expects the
+application on that port, whichever way it runs.
 
 ## Test
 
@@ -67,8 +85,8 @@ Everything that changes between environments is an environment variable. In deve
 | `SPRING_DATASOURCE_URL` | the JAR | For example `jdbc:postgresql://host:5432/polleria`. |
 | `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | the JAR | A user that can create tables in that database. |
 | `POLLERIA_ADMIN_EMAIL`, `POLLERIA_ADMIN_PASSWORD` | first start | Create the administrator, with 12 characters or more. No effect once there is one. |
-| `SERVER_PORT` | optional | 8080 by default. |
-| `SERVER_FORWARD_HEADERS_STRATEGY` | behind a proxy | `native` when a proxy handles HTTPS, so that cookies are marked as secure. |
+| `SERVER_PORT` | the JAR, optional | 8080 by default. |
+| `SERVER_FORWARD_HEADERS_STRATEGY` | the JAR behind a proxy | `native` when a proxy handles HTTPS, so that cookies are marked as secure and links start with `https://`. Development and the container already have it. |
 
 Serve it over HTTPS outside your computer: passwords and the session cookie travel with the requests.
 
@@ -82,5 +100,5 @@ script has changed. More in [docs/database.md](docs/database.md).
 
 - [Architecture](docs/architecture.md): modules, rules between them, security and pages
 - [Database](docs/database.md): tables, constraints, migrations and what became of the old schema
-- [API](docs/api.md): endpoints, sessions and errors. Interactive at <http://localhost:8080/swagger-ui/index.html>
+- [API](docs/api.md): endpoints, sessions and errors. Interactive at <http://localhost:8286/swagger-ui/index.html>
 - [Decisions](docs/adr/): why it is built this way
