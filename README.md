@@ -4,7 +4,8 @@ Digital platform for a Peruvian pollería, the restaurant of the *pollo a la bra
 
 - **Visitors** browse the menu, with the sizes and prices of each product.
 - **Customers** register, build an order, send it and review their past orders and their own data.
-- **The administrator** maintains categories, products, options and prices, and hides what is not on sale.
+- **The administrator** maintains categories, products, options and prices, hides what is not on sale, and sees every
+  order.
 
 It replaces an academic App Engine application, which stays in the Git history up to commit `25c22e7`.
 
