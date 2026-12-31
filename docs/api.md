@@ -33,6 +33,6 @@ All errors have the same format, `application/problem+json` (RFC 9457). `detail`
 | 400 | A field is missing or invalid |
 | 401 | Not signed in, or wrong credentials |
 | 403 | The role does not allow it, or the CSRF token is missing |
-| 404 | It does not exist, or it is another customer's order |
+| 404 | It does not exist |
 | 409 | The name or email is taken, or a product left the menu |
 | 500 | Unexpected. The details are only in the server log |

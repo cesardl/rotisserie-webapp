@@ -23,25 +23,12 @@ try {
     content.textContent = 'No se pudieron cargar tus pedidos. Actualiza la página para intentarlo de nuevo.';
 }
 
-/** The items are loaded the first time that it opens. */
 function orderRow(order) {
-    const items = el('div', { className: 'order-items' }, 'Cargando…');
-    const row = el('details', { className: 'order' },
+    return el('details', { className: 'order', open: order.id === placedNow },
         el('summary', {},
             el('span', { className: 'order-number' }, `Pedido ${order.id}`),
             el('span', {}, dateTime(order.createdAt)),
             orderStatus(order),
             el('span', { className: 'price' }, money(order.totalAmount))),
-        items);
-    row.addEventListener('toggle', () => showItems(order.id, items), { once: true });
-    row.open = order.id === placedNow;
-    return row;
-}
-
-async function showItems(orderId, container) {
-    try {
-        container.replaceChildren(orderItems(await api.get(`/api/orders/${orderId}`)));
-    } catch (error) {
-        container.textContent = error.message;
-    }
+        el('div', { className: 'order-items' }, orderItems(order)));
 }

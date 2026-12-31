@@ -79,16 +79,16 @@ class OrderTest {
 
     @Test
     void aPlacedOrderKeepsItsPricesAndNames() throws Exception {
-        var id = placedOrder(ana);
+        placedOrder(ana);
         jdbc.sql("UPDATE menu_item_variant SET price = 99.90, name = 'Otro', active = FALSE WHERE id = 1").update();
         jdbc.sql("UPDATE menu_item SET name = 'Otro'").update();
 
-        mvc.perform(get("/api/orders/" + id).session(ana))
+        mvc.perform(get("/api/orders").session(ana))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalAmount").value(74.90))
-                .andExpect(jsonPath("$.items[0].itemName").value("Pollo a la brasa"))
-                .andExpect(jsonPath("$.items[0].variantName").value("Pollo entero"))
-                .andExpect(jsonPath("$.items[0].unitPrice").value(74.90));
+                .andExpect(jsonPath("$[0].totalAmount").value(74.90))
+                .andExpect(jsonPath("$[0].items[0].itemName").value("Pollo a la brasa"))
+                .andExpect(jsonPath("$[0].items[0].variantName").value("Pollo entero"))
+                .andExpect(jsonPath("$[0].items[0].unitPrice").value(74.90));
     }
 
     @ParameterizedTest
@@ -133,13 +133,10 @@ class OrderTest {
 
     @Test
     void customersDoNotSeeTheOrdersOfOthers() throws Exception {
-        var id = placedOrder(ana);
+        placedOrder(ana);
         var luis = Accounts.customer(mvc, "luis@example.com");
 
         mvc.perform(get("/api/orders").session(luis)).andExpect(jsonPath("$", empty()));
-        mvc.perform(get("/api/orders/" + id).session(luis))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.detail").value("No encontramos ese pedido."));
     }
 
     @Test
