@@ -7,11 +7,9 @@ import java.security.Principal;
 import java.util.List;
 import org.sanmarcux.polleria.ordering.dto.OrderDetails;
 import org.sanmarcux.polleria.ordering.dto.OrderRequest;
-import org.sanmarcux.polleria.ordering.dto.OrderSummary;
 import org.sanmarcux.polleria.ordering.service.OrderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -38,15 +36,9 @@ class OrderController {
     }
 
     @GetMapping
-    @Operation(summary = "Order history, newest first")
-    List<OrderSummary> list(Principal user) {
+    @Operation(summary = "Order history with the items, newest first")
+    List<OrderDetails> list(Principal user) {
         return orders.list(id(user));
-    }
-
-    @GetMapping("/{orderId}")
-    @Operation(summary = "One order with its items")
-    OrderDetails find(Principal user, @PathVariable long orderId) {
-        return orders.find(id(user), orderId);
     }
 
     private static long id(Principal user) {

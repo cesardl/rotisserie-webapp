@@ -90,7 +90,6 @@ Everything that changes between environments is an environment variable. In deve
 | Variable | Used by | Meaning |
 |---|---|---|
 | `POLLERIA_DB_PASSWORD` | development | Password of the local database. Fixed when its container is first created. |
-| `POLLERIA_DB_PORT` | development | Port of the local database, 5433 by default. |
 | `SPRING_DATASOURCE_URL` | the JAR | For example `jdbc:postgresql://host:5432/polleria`. |
 | `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | the JAR | A user that can create tables in that database. |
 | `POLLERIA_ADMIN_EMAIL`, `POLLERIA_ADMIN_PASSWORD` | first start | Create the administrator, with 12 characters or more. No effect once there is one. |
@@ -109,5 +108,5 @@ script has changed. More in [docs/database.md](docs/database.md).
 
 - [Architecture](docs/architecture.md): modules, rules between them, security and pages
 - [Database](docs/database.md): tables, constraints, migrations and what became of the old schema
-- [API](docs/api.md): endpoints, sessions and errors. Interactive at <http://localhost:8286/swagger-ui/index.html>
+- [API](docs/api.md): sessions and errors. The endpoints are at <http://localhost:8286/swagger-ui/index.html>
 - [Decisions](docs/adr/): why it is built this way

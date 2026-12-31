@@ -10,7 +10,7 @@ services:
       POSTGRES_PASSWORD: ${POLLERIA_DB_PASSWORD:?set it in .env}
     ports:
       # Only this computer can connect.
-      - "127.0.0.1:${POLLERIA_DB_PORT:-5433}:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - postgres-data:/var/lib/postgresql
     healthcheck:

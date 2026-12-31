@@ -49,7 +49,7 @@ to notify an order, that is the moment to extract an interface.
 - `/api/admin/**` needs `ADMIN`; `/api/orders/**` and the customer's profile need `CUSTOMER`. The administrator does not
   place orders.
 - Pages are public files without data. They hide what a role cannot use, but only the API decides.
-- Another customer's order answers 404, the same as one that does not exist.
+- Customers only get their own orders: no request names whose they are.
 - Every POST and PUT carries a CSRF token.
 - Passwords are stored with bcrypt. A wrong password and an unknown email get the same answer.
 - The Content Security Policy only allows the application's own scripts and styles. Inline ones do not run.

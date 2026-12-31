@@ -20,9 +20,6 @@ public class MenuCategory {
 
     private boolean active;
 
-    public MenuCategory() {
-    }
-
     public void update(String name, String description, int displayOrder, boolean active) {
         this.name = name;
         this.description = description;

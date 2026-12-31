@@ -11,14 +11,6 @@ export function logIn(email, password) {
     return api.postForm('/api/auth/login', { username: email, password });
 }
 
-export function register(registration) {
-    return api.post('/api/customers', registration);
-}
-
-export function logOut() {
-    return api.postForm('/api/auth/logout', {});
-}
-
 /** Where people continue after logging in. Customers return to their order, if they had started one. */
 export async function goToStart() {
     const { role } = await api.get('/api/auth/session');

@@ -51,7 +51,7 @@ class RestaurantTest {
         send(put("/api/admin/catalog/variants/1"), admin, VARIANT.formatted("45.00", true))
                 .andExpect(status().isOk());
         send(post("/api/orders"), customer, ORDER).andExpect(jsonPath("$.totalAmount").value(90.00));
-        mvc.perform(get("/api/orders/1").session(customer)).andExpect(jsonPath("$.totalAmount").value(85.80));
+        mvc.perform(get("/api/orders").session(customer)).andExpect(jsonPath("$[1].totalAmount").value(85.80));
 
         send(put("/api/admin/catalog/variants/1"), admin, VARIANT.formatted("45.00", false))
                 .andExpect(status().isOk());

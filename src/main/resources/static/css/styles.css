@@ -39,7 +39,7 @@ main {
     flex: 1;
 }
 
-h1, h2, .display-name {
+h1, h2 {
     font-weight: 900;
     letter-spacing: -.015em;
     line-height: 1.02;

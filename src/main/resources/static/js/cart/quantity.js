@@ -1,14 +1,14 @@
 import { el } from '../dom.js';
 import { MAX_QUANTITY } from './cart.js';
 
-/** A number with buttons to change it. "onChange" receives each new value, never below "min". */
-export function quantityField({ label, value = 1, min = 1, onChange = () => {} }) {
+/** A number with buttons to change it. "onChange" receives each new value, never below 1. */
+export function quantityField({ label, value = 1, onChange = () => {} }) {
     const input = el('input', {
         type: 'number', className: 'form-control', name: 'quantity', inputMode: 'numeric',
-        min, max: MAX_QUANTITY, value, required: true, 'aria-label': label,
+        min: 1, max: MAX_QUANTITY, value, required: true, 'aria-label': label,
     });
     const change = quantity => {
-        input.value = Math.max(min, Math.min(MAX_QUANTITY, Math.trunc(quantity) || min));
+        input.value = Math.max(1, Math.min(MAX_QUANTITY, Math.trunc(quantity) || 1));
         onChange(Number(input.value));
     };
     input.addEventListener('change', () => change(Number(input.value)));

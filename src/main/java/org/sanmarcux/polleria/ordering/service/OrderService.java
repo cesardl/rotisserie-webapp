@@ -8,11 +8,9 @@ import org.sanmarcux.polleria.catalog.service.MenuService;
 import org.sanmarcux.polleria.customer.service.CustomerService;
 import org.sanmarcux.polleria.ordering.dto.OrderDetails;
 import org.sanmarcux.polleria.ordering.dto.OrderRequest;
-import org.sanmarcux.polleria.ordering.dto.OrderSummary;
 import org.sanmarcux.polleria.ordering.model.Order;
 import org.sanmarcux.polleria.ordering.repository.OrderRepository;
 import org.sanmarcux.polleria.shared.exception.ConflictException;
-import org.sanmarcux.polleria.shared.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,18 +48,8 @@ public class OrderService {
 
     /** From the newest to the oldest. */
     @Transactional(readOnly = true)
-    public List<OrderSummary> list(long userId) {
-        return orders.findByCustomerIdOrderByIdDesc(customerId(userId)).stream()
-                .map(order -> new OrderSummary(order.getId(), order.getStatus(), order.getTotalAmount(),
-                        order.getCreatedAt()))
-                .toList();
-    }
-
-    /** The order of another customer is reported as missing, not as forbidden. */
-    @Transactional(readOnly = true)
-    public OrderDetails find(long userId, long orderId) {
-        return orders.findByIdAndCustomerId(orderId, customerId(userId)).map(OrderService::details)
-                .orElseThrow(() -> new NotFoundException("No encontramos ese pedido."));
+    public List<OrderDetails> list(long userId) {
+        return orders.findByCustomerIdOrderByIdDesc(customerId(userId)).stream().map(OrderService::details).toList();
     }
 
     private long customerId(long userId) {

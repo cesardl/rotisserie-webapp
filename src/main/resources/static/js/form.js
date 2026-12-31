@@ -50,7 +50,7 @@ function valueOf({ type, value, checked }) {
 }
 
 /** Each message goes to the element with "data-error-for" and the name of the field. */
-export function showFieldErrors(form, errors) {
+function showFieldErrors(form, errors) {
     for (const feedback of form.querySelectorAll('[data-error-for]')) {
         const field = form.elements[feedback.dataset.errorFor];
         const message = errors[feedback.dataset.errorFor] ?? '';

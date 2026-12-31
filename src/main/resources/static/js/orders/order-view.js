@@ -3,7 +3,7 @@ import { money } from '../format.js';
 
 const STATUS = { RECEIVED: 'Recibido' };
 
-export const orderStatus = order => el('span', { className: 'order-status' }, STATUS[order.status]);
+export const orderStatus = order => el('span', {}, STATUS[order.status]);
 
 /** What was ordered, with the prices of that moment. */
 export function orderItems(order) {
