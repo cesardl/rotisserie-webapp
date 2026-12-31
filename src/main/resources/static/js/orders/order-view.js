@@ -1,9 +1,56 @@
 import { el } from '../dom.js';
 import { money } from '../format.js';
 
-const STATUS = { RECEIVED: 'Recibido' };
+/** In the order of the life of an order. The colors can be told apart with color blindness. */
+export const STATUSES = {
+    RECEIVED: { name: 'Recibido', color: '#e0a400' },
+    PROCESSING: { name: 'En preparación', color: '#2b7bbb' },
+    DELIVERED: { name: 'Entregado', color: '#7a3b69' },
+    PAID: { name: 'Pagado', color: '#1f6b3a' },
+    REJECTED: { name: 'Rechazado', color: '#8f8a83' },
+};
 
-export const orderStatus = order => el('span', {}, STATUS[order.status]);
+/** What cannot be undone, as the start of its question. */
+const FINAL = { PAID: '¿Marcar como pagado', REJECTED: '¿Rechazar' };
+
+export const isFinal = order => order.status in FINAL;
+
+export function orderStatus(order) {
+    const { name, color } = STATUSES[order.status];
+    return el('span', { className: 'order-status', style: `--status: ${color}` }, name);
+}
+
+/**
+ * Buttons that change an order. "changes" has the text of each one by status, "send" asks the server for the
+ * change, and "show" draws the order that it answers. The page needs an element "status" to announce it.
+ */
+export function statusButtons(order, changes, send, show) {
+    const problem = el('p', { role: 'alert', className: 'text-danger mb-0' });
+    const change = async (button, status) => {
+        if (status in FINAL && !confirm(`${FINAL[status]} el pedido ${order.id}? No se puede deshacer.`)) {
+            return;
+        }
+        button.disabled = true;
+        problem.textContent = '';
+        try {
+            const changed = await send(status);
+            show(changed);
+            document.getElementById('status').textContent = `Pedido ${order.id}: ${STATUSES[changed.status].name}`;
+        } catch (error) {
+            console.error(error);
+            problem.textContent = error.status
+                ? error.message
+                : 'No se pudo conectar con el servidor. Inténtalo de nuevo.';
+            button.disabled = false;
+        }
+    };
+    return el('div', { className: 'd-flex flex-wrap align-items-center gap-2 mt-3' },
+        ...Object.entries(changes).map(([status, text]) => el('button', {
+            type: 'button', className: `btn ${status === 'REJECTED' ? 'btn-outline-secondary' : 'btn-primary'}`,
+            'aria-label': `${text}, pedido ${order.id}`, onclick: event => change(event.target, status),
+        }, text)),
+        problem);
+}
 
 /** What was ordered, with the prices of that moment. */
 export function orderItems(order) {

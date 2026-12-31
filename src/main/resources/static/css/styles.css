@@ -418,6 +418,16 @@ label.price-row:hover {
     font-weight: 700;
 }
 
+.order-status::before {
+    display: inline-block;
+    width: .7rem;
+    height: .7rem;
+    margin-right: .45rem;
+    border-radius: 50%;
+    background: var(--status);
+    content: "";
+}
+
 .order-items {
     max-width: 40rem;
     padding-bottom: 1.5rem;
@@ -432,7 +442,7 @@ label.price-row:hover {
 @media (min-width: 768px) {
     .order summary {
         display: grid;
-        grid-template-columns: 9rem 1fr auto 7rem 6rem;
+        grid-template-columns: 9rem 1fr 9rem 7rem 6rem;
         align-items: baseline;
     }
 
