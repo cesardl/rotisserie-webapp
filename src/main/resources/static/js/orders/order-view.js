@@ -26,11 +26,13 @@ export function orderStatus(order) {
  */
 export function statusButtons(order, changes, send, show) {
     const problem = el('p', { role: 'alert', className: 'text-danger mb-0' });
-    const change = async (button, status) => {
+    // Only one change at a time: the answer of a second one would arrive after the order was drawn again.
+    const disable = disabled => buttons.forEach(button => { button.disabled = disabled; });
+    const change = async status => {
         if (status in FINAL && !confirm(`${FINAL[status]} el pedido ${order.id}? No se puede deshacer.`)) {
             return;
         }
-        button.disabled = true;
+        disable(true);
         problem.textContent = '';
         try {
             const changed = await send(status);
@@ -41,15 +43,14 @@ export function statusButtons(order, changes, send, show) {
             problem.textContent = error.status
                 ? error.message
                 : 'No se pudo conectar con el servidor. Inténtalo de nuevo.';
-            button.disabled = false;
+            disable(false);
         }
     };
-    return el('div', { className: 'd-flex flex-wrap align-items-center gap-2 mt-3' },
-        ...Object.entries(changes).map(([status, text]) => el('button', {
-            type: 'button', className: `btn ${status === 'REJECTED' ? 'btn-outline-secondary' : 'btn-primary'}`,
-            'aria-label': `${text}, pedido ${order.id}`, onclick: event => change(event.target, status),
-        }, text)),
-        problem);
+    const buttons = Object.entries(changes).map(([status, text]) => el('button', {
+        type: 'button', className: `btn ${status === 'REJECTED' ? 'btn-outline-secondary' : 'btn-primary'}`,
+        'aria-label': `${text}, pedido ${order.id}`, onclick: () => change(status),
+    }, text));
+    return el('div', { className: 'd-flex flex-wrap align-items-center gap-2 mt-3' }, ...buttons, problem);
 }
 
 /** What was ordered, with the prices of that moment. */
