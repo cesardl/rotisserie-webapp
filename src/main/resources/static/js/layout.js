@@ -1,4 +1,5 @@
-import { logOut, profile, session } from './auth/auth.js';
+import { api } from './api/api-client.js';
+import { profile, session } from './auth/auth.js';
 import { cart } from './cart/cart.js';
 import { el } from './dom.js';
 
@@ -49,7 +50,7 @@ function link(href, text) {
 }
 
 async function leave() {
-    await logOut();
+    await api.postForm('/api/auth/logout', {});
     cart.clear();
     location.assign('/');
 }

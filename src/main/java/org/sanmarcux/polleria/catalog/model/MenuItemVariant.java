@@ -48,10 +48,6 @@ public class MenuItemVariant {
         return id;
     }
 
-    public MenuItem getItem() {
-        return item;
-    }
-
     public String getName() {
         return name;
     }
