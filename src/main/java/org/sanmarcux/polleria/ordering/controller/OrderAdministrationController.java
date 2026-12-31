@@ -6,8 +6,10 @@ import jakarta.validation.Valid;
 import java.util.List;
 import org.sanmarcux.polleria.ordering.dto.CustomerOrder;
 import org.sanmarcux.polleria.ordering.dto.OrderDetails;
+import org.sanmarcux.polleria.ordering.dto.OrderStatistics;
 import org.sanmarcux.polleria.ordering.dto.StatusChange;
 import org.sanmarcux.polleria.ordering.service.OrderAdministrationService;
+import org.sanmarcux.polleria.ordering.service.OrderStatisticsService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -22,15 +24,25 @@ import org.springframework.web.bind.annotation.RestController;
 class OrderAdministrationController {
 
     private final OrderAdministrationService orders;
+    private final OrderStatisticsService statistics;
 
-    OrderAdministrationController(OrderAdministrationService orders) {
+    OrderAdministrationController(OrderAdministrationService orders, OrderStatisticsService statistics) {
         this.orders = orders;
+        this.statistics = statistics;
     }
 
     @GetMapping
     @Operation(summary = "Every order with its items and customer, newest first")
     List<CustomerOrder> list() {
         return orders.list();
+    }
+
+    @GetMapping("/statistics")
+    @Operation(summary = "The figures of the dashboard", description = """
+            Statuses and amounts of every order; days, hours and products of the last 30 days, in Peru time. The
+            confirmed amount is that of the paid orders.""")
+    OrderStatistics statistics() {
+        return statistics.calculate();
     }
 
     @PutMapping("/{id}/status")
