@@ -12,8 +12,10 @@ export const visible = { label: 'Visible en la carta', type: 'checkbox', name: '
 /** Lets only the administrator in, and shows the page. "render" fills it with the current data. */
 export async function startAdminPage(render) {
     showLayout();
-    await requireRole('ADMIN');
-    await refresh(render);
+    await refresh(async () => {
+        await requireRole('ADMIN');
+        await render();
+    });
 }
 
 /** Creates (POST) or replaces (PUT) something, and shows the result. */

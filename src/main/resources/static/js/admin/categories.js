@@ -19,7 +19,7 @@ document.getElementById('create').addEventListener('click', () => openForm({
     save: values => save('post', '/categories', values, render),
 }));
 
-startAdminPage(render);
+await startAdminPage(render);
 
 async function render() {
     categories = await api.get('/api/admin/catalog/categories');

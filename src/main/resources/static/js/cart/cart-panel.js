@@ -16,15 +16,18 @@ const sendButton = document.getElementById('cart-send');
 let products = new Map();
 
 /** "reloadMenu" gets the current menu, and also shows it on the page. */
-export async function startCart(menu, reloadMenu) {
+export function startCart(menu, reloadMenu) {
     useMenu(menu);
     cart.onChange(show);
     sendButton.addEventListener('click', () => send(reloadMenu));
     if (location.hash === '#pedido') {
         window.bootstrap.Offcanvas.getOrCreateInstance(panel).show();
     }
-    const { role } = await session;
-    sendButton.textContent = role ? 'Enviar pedido' : 'Ingresar para pedir';
+    session.then(({ role }) => {
+        sendButton.textContent = role ? 'Enviar pedido' : 'Ingresar para pedir';
+    }).catch(() => {
+        // The header already says that the session could not be checked, and send() checks it again.
+    });
 }
 
 /** Takes the names and prices from the menu, and drops the lines that are no longer on it. */
@@ -66,18 +69,18 @@ function cartLine({ variantId, quantity }) {
 }
 
 async function send(reloadMenu) {
-    const { role } = await session;
-    if (!role) {
-        location.assign('/login.html');
-        return;
-    }
     notice.textContent = '';
-    if (role !== 'CUSTOMER') {
-        notice.textContent = 'Para pedir, ingresa con una cuenta de cliente.';
-        return;
-    }
     sendButton.disabled = true;
     try {
+        const { role } = await api.get('/api/auth/session');
+        if (!role) {
+            location.assign('/login.html');
+            return;
+        }
+        if (role !== 'CUSTOMER') {
+            notice.textContent = 'Para pedir, ingresa con una cuenta de cliente.';
+            return;
+        }
         // The page may have been open for hours, and nobody should pay a price that they did not see.
         const seen = total.textContent;
         useMenu(await reloadMenu());

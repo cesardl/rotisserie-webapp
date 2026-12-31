@@ -7,11 +7,11 @@ import { showLayout } from '../layout.js';
 const STATUS = { RECEIVED: 'Recibido' };
 
 showLayout();
-await requireRole('CUSTOMER');
 
 const content = document.getElementById('orders');
 const placedNow = Number(new URLSearchParams(location.search).get('nuevo'));
 try {
+    await requireRole('CUSTOMER');
     const orders = await api.get('/api/orders');
     if (orders.some(order => order.id === placedNow)) {
         document.getElementById('confirmation').hidden = false;

@@ -21,7 +21,7 @@ document.getElementById('create').addEventListener('click', () => openForm({
     save: values => saveItem('post', '/items', values),
 }));
 
-startAdminPage(render);
+await startAdminPage(render);
 
 async function render() {
     [categories, items] = await Promise.all([
