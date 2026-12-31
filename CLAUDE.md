@@ -23,6 +23,8 @@ docker compose --profile app up -d --build --wait   # that JAR in the container 
 
 - To see changes in `static/` without restarting: `mvn spring-boot:run "-Dspring-boot.run.addResources=true"`.
 - Stop the application before running the tests: together they are much slower.
+- CI (`.github/workflows/build.yml`) runs `mvn clean verify`, starts the container on an empty database and sends the
+  analysis to SonarQube Cloud. Keep Automatic Analysis off there, or it rejects the one from CI.
 - There is no linter. `node --check` finds JavaScript syntax errors, if Node is installed.
 
 ## Architecture

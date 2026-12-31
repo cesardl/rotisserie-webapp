@@ -14,8 +14,13 @@ jobs:
     name: Build, test and start
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # At job level so that the "if" of the analysis can see it. Empty on pull requests from forks and Dependabot.
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # SonarQube needs the whole history to tell new code from old
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -33,6 +38,10 @@ jobs:
           # Only for the throwaway database of this step.
           POLLERIA_DB_PASSWORD: ci-only
         run: docker compose --profile app up -d --build --wait || { docker compose --profile app logs; exit 1; }
+
+      - name: SonarQube analysis
+        if: env.SONAR_TOKEN != ''
+        run: mvn -B -ntp sonar:sonar
 
   # Sends the whole Maven dependency tree, so Dependabot also sees the transitive dependencies.
   dependency-graph:

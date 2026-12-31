@@ -66,7 +66,9 @@ mvn test "-Dtest=OrderTest#calculatesTheSubtotalsAndTheTotal"
 ```
 
 GitHub Actions ([build.yml](.github/workflows/build.yml)) does the same on every pull request and every push to `main`,
-and then starts the packaged application on an empty database.
+and then starts the packaged application on an empty database. The code and the test coverage then go to
+[SonarQube Cloud](https://sonarcloud.io/project/overview?id=org.sanmarcux.polleria), if the repository has the secret
+`SONAR_TOKEN`. The settings are the `sonar.*` properties in `pom.xml`.
 
 ## Package
 

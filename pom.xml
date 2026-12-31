@@ -25,6 +25,16 @@
         <bootstrap.version>5.3.8</bootstrap.version>
         <rubik.version>5.0.19</rubik.version>
         <springdoc.version>3.3.1</springdoc.version>
+
+        <!-- SonarQube Cloud, read by "mvn sonar:sonar". For a local SonarQube server, add
+             -Dsonar.host.url=http://localhost:9000 -Dsonar.token=... -->
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+        <sonar.organization>cesardl-github</sonar.organization>
+        <sonar.projectKey>org.sanmarcux.polleria</sonar.projectKey>
+        <!-- By default the scanner skips src/main/resources, where the pages, their JavaScript and the SQL are. -->
+        <sonar.sources>pom.xml,src/main,Dockerfile,compose.yaml,.github</sonar.sources>
+        <!-- The JavaScript has no automated tests, so its coverage would always be 0. -->
+        <sonar.coverage.exclusions>src/main/resources/**</sonar.coverage.exclusions>
     </properties>
 
     <dependencies>
@@ -112,6 +122,16 @@
 
     <build>
         <finalName>polleria</finalName>
+        <pluginManagement>
+            <plugins>
+                <!-- Not part of the build: only pins the version of "mvn sonar:sonar". -->
+                <plugin>
+                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <artifactId>sonar-maven-plugin</artifactId>
+                    <version>5.9.0.7382</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -122,6 +142,26 @@
                         <profile>dev</profile>
                     </profiles>
                 </configuration>
+            </plugin>
+            <!-- Test coverage for SonarQube, also in target/site/jacoco/index.html. -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.16</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
