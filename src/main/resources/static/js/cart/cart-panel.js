@@ -26,7 +26,7 @@ export function startCart(menu, reloadMenu) {
     session.then(({ role }) => {
         sendButton.textContent = role ? 'Enviar pedido' : 'Ingresar para pedir';
     }).catch(() => {
-        // The header already says that the session could not be checked, and send() checks it again.
+        // The header already says that the session could not be checked, and the server checks it again.
     });
 }
 
@@ -72,15 +72,6 @@ async function send(reloadMenu) {
     notice.textContent = '';
     sendButton.disabled = true;
     try {
-        const { role } = await api.get('/api/auth/session');
-        if (!role) {
-            location.assign('/login.html');
-            return;
-        }
-        if (role !== 'CUSTOMER') {
-            notice.textContent = 'Para pedir, ingresa con una cuenta de cliente.';
-            return;
-        }
         // The page may have been open for hours, and nobody should pay a price that they did not see.
         const seen = total.textContent;
         useMenu(await reloadMenu());
