@@ -109,5 +109,5 @@ script has changed. More in [docs/database.md](docs/database.md).
 
 - [Architecture](docs/architecture.md): modules, rules between them, security and pages
 - [Database](docs/database.md): tables, constraints, migrations and what became of the old schema
-- [API](docs/api.md): endpoints, sessions and errors. Interactive at <http://localhost:8286/swagger-ui/index.html>
+- [API](docs/api.md): sessions and errors. The endpoints are at <http://localhost:8286/swagger-ui/index.html>
 - [Decisions](docs/adr/): why it is built this way
