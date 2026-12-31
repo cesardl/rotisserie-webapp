@@ -65,6 +65,9 @@ mvn test "-Dtest=OrderTest"
 mvn test "-Dtest=OrderTest#calculatesTheSubtotalsAndTheTotal"
 ```
 
+GitHub Actions ([build.yml](.github/workflows/build.yml)) does the same on every pull request and every push to `main`,
+and then starts the packaged application on an empty database.
+
 ## Package
 
 ```powershell

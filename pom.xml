@@ -16,7 +16,7 @@
 
     <name>Pollería</name>
     <description>Digital platform for a Peruvian pollería: menu, orders and catalog administration</description>
-    <url>https://github.com/cesardl/polleria-sample-webapp</url>
+    <url>https://github.com/cesardl/rotisserie-webapp</url>
 
     <properties>
         <java.version>21</java.version>
