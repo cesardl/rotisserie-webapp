@@ -10,8 +10,10 @@ import org.sanmarcux.polleria.customer.service.CustomerService;
 import org.sanmarcux.polleria.ordering.dto.OrderDetails;
 import org.sanmarcux.polleria.ordering.dto.OrderRequest;
 import org.sanmarcux.polleria.ordering.model.Order;
+import org.sanmarcux.polleria.ordering.model.OrderStatus;
 import org.sanmarcux.polleria.ordering.repository.OrderRepository;
 import org.sanmarcux.polleria.shared.exception.ConflictException;
+import org.sanmarcux.polleria.shared.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,6 +56,15 @@ public class OrderService {
     @Transactional(readOnly = true)
     public List<OrderDetails> list(long userId) {
         return orders.findByCustomerIdOrderByIdDesc(customerId(userId)).stream().map(OrderService::details).toList();
+    }
+
+    /** The order of another customer is as unknown as one that does not exist. */
+    @Transactional
+    public OrderDetails reject(long userId, long orderId) {
+        var order = orders.findLockedByIdAndCustomerId(orderId, customerId(userId))
+                .orElseThrow(() -> new NotFoundException("Ese pedido no existe."));
+        order.changeTo(OrderStatus.REJECTED);
+        return details(order);
     }
 
     private long customerId(long userId) {
