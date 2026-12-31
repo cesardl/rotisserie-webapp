@@ -8,5 +8,5 @@ showLayout();
 onSubmit(document.getElementById('register'), async registration => {
     await api.post('/api/customers', registration);
     await logIn(registration.email, registration.password);
-    await goToStart();
+    goToStart();
 });

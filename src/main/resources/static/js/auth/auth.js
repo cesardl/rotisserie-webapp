@@ -11,14 +11,12 @@ export function logIn(email, password) {
     return api.postForm('/api/auth/login', { username: email, password });
 }
 
-/** Where people continue after logging in. Customers return to their order, if they had started one. */
-export async function goToStart() {
-    const { role } = await api.get('/api/auth/session');
-    if (role === 'ADMIN') {
-        location.assign('/admin/products.html');
-    } else {
-        location.assign(cart.lines().length > 0 ? '/#pedido' : '/');
-    }
+/**
+ * Where people continue after logging in. Customers return to their order, if they had started one, and the server
+ * takes everybody else to the first page of their role.
+ */
+export function goToStart() {
+    location.assign(cart.lines().length > 0 ? '/#pedido' : '/');
 }
 
 /** Sends people away from a page that is not for them. The server decides what they can really do. */
