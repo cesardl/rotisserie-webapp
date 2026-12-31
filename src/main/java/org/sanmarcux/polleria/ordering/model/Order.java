@@ -61,6 +61,10 @@ public class Order {
         return id;
     }
 
+    public Long getCustomerId() {
+        return customerId;
+    }
+
     public OrderStatus getStatus() {
         return status;
     }

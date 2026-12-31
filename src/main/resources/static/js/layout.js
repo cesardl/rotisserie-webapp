@@ -1,22 +1,33 @@
-import { logOut, session } from './auth/auth.js';
+import { logOut, profile, session } from './auth/auth.js';
 import { cart } from './cart/cart.js';
 import { el } from './dom.js';
 
 const LINKS = {
-    ADMIN: [['/admin/products.html', 'Productos'], ['/admin/categories.html', 'Categorías']],
-    CUSTOMER: [['/orders.html', 'Mis pedidos']],
+    ADMIN: [
+        ['/admin/orders.html', 'Pedidos'], ['/admin/products.html', 'Productos'],
+        ['/admin/categories.html', 'Categorías']],
+    CUSTOMER: [['/orders.html', 'Mis pedidos'], ['/profile.html', 'Mis datos']],
     ANONYMOUS: [['/login.html', 'Ingresar'], ['/register.html', 'Crear cuenta']],
 };
 
 /** Fills the header and the footer that every page shares. */
 export function showLayout() {
-    const nav = el('nav', { className: 'd-flex align-items-center gap-3', 'aria-label': 'Principal' });
+    const nav = el('nav', { className: 'd-flex flex-wrap align-items-center column-gap-3', 'aria-label': 'Principal' });
     document.getElementById('site-header').append(el('div', { className: 'container' },
         el('a', { className: 'brand', href: '/' }, 'La Pollería'), nav));
     document.getElementById('site-footer').append(el('div', { className: 'container' },
         'Precios en soles. Imágenes referenciales.'));
 
-    session.then(({ role }) => showLinks(nav, role)).catch(error => {
+    // Administrators have no name, and the email is enough if the name of a customer cannot be loaded.
+    const firstName = profile.then(customer => customer?.firstName).catch(() => null);
+    session.then(async ({ role, email }) => {
+        showLinks(nav, role);
+        if (role) {
+            const greeting = el('p', { className: 'greeting' });
+            nav.before(greeting);
+            greeting.textContent = `Hola, ${(await firstName) ?? email}`;
+        }
+    }).catch(error => {
         console.error(error);
         nav.append('No se pudo comprobar tu sesión. Actualiza la página.');
     });

@@ -1,12 +1,16 @@
 # Pollería
 
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=org.sanmarcux.polleria&metric=alert_status)](https://sonarcloud.io/dashboard?id=org.sanmarcux.polleria)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=org.sanmarcux.polleria&metric=coverage)](https://sonarcloud.io/component_measures?id=org.sanmarcux.polleria&metric=coverage)
+
 Digital platform for a Peruvian pollería, the restaurant of the *pollo a la brasa*. Release 1 covers:
 
 - **Visitors** browse the menu, with the sizes and prices of each product.
-- **Customers** register, build an order, send it and review their past orders.
-- **The administrator** maintains categories, products, options and prices, and hides what is not on sale.
+- **Customers** register, build an order, send it and review their past orders and their own data.
+- **The administrator** maintains categories, products, options and prices, hides what is not on sale, and sees every
+  order.
 
-It replaces an academic App Engine application, which stays in the Git history up to commit `25c22e7`.
+It replaces an academic App Engine application, which stays in the Git history up to commit `ccad2a0`.
 
 **Stack:** Java 21, Spring Boot 4.2.1 (Web MVC, Data JPA, Security, Validation), PostgreSQL 18, Flyway, and pages in
 HTML, CSS and JavaScript modules with Bootstrap 5. There is no Node tooling: Maven builds everything.

@@ -3,6 +3,7 @@ package org.sanmarcux.polleria.ordering;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
+import static org.hamcrest.Matchers.hasSize;
 import static org.sanmarcux.polleria.Csrf.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -11,6 +12,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
+import jakarta.persistence.EntityManagerFactory;
+import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -34,6 +37,8 @@ class OrderTest {
     private MockMvc mvc;
     @Autowired
     private JdbcClient jdbc;
+    @Autowired
+    private EntityManagerFactory entityManagerFactory;
 
     private MockHttpSession ana;
 
@@ -141,6 +146,60 @@ class OrderTest {
     void orderingNeedsACustomerSession() throws Exception {
         send(new MockHttpSession(), "{\"items\": [" + line(WHOLE, 1) + "]}").andExpect(status().isUnauthorized());
         mvc.perform(get("/api/orders")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void theAdministratorSeesEveryOrderAndItsCustomerFromTheNewest() throws Exception {
+        var luis = Accounts.customer(mvc, "luis@example.com");
+        jdbc.sql("UPDATE customer SET first_name = 'Luis', last_name = 'Rojas', phone_number = NULL WHERE id = 2")
+                .update();
+        place(ana, line(WHOLE, 2), line(HALF, 3));
+        place(luis, line(HALF, 1));
+
+        mvc.perform(get("/api/admin/orders").session(Accounts.administrator(mvc, "admin@example.com")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].order.id", contains(2, 1)))
+                .andExpect(jsonPath("$[0].customer.firstName").value("Luis"))
+                .andExpect(jsonPath("$[0].customer.phoneNumber").isEmpty())
+                .andExpect(jsonPath("$[0].order.totalAmount").value(42.35))
+                .andExpect(jsonPath("$[1].customer.firstName").value("Ana"))
+                .andExpect(jsonPath("$[1].customer.lastName").value("Quispe"))
+                .andExpect(jsonPath("$[1].customer.phoneNumber").value("999 888 777"))
+                .andExpect(jsonPath("$[1].order.status").value("RECEIVED"))
+                .andExpect(jsonPath("$[1].order.createdAt").isNotEmpty())
+                .andExpect(jsonPath("$[1].order.items[*].itemName", contains("Pollo a la brasa", "Pollo a la brasa")))
+                .andExpect(jsonPath("$[1].order.items[*].variantName", contains("Pollo entero", "Medio pollo")))
+                .andExpect(jsonPath("$[1].order.items[*].quantity", contains(2, 3)))
+                .andExpect(jsonPath("$[1].order.totalAmount").value(276.85));
+    }
+
+    /** One for the orders with their items and one for the customers, however many there are. */
+    @Test
+    void theListOfTheAdministratorTakesTwoQueries() throws Exception {
+        placedOrder(ana);
+        placedOrder(ana);
+        placedOrder(Accounts.customer(mvc, "luis@example.com"));
+        var admin = Accounts.administrator(mvc, "admin@example.com");
+        var statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+        statistics.setStatisticsEnabled(true);
+        statistics.clear();
+
+        mvc.perform(get("/api/admin/orders").session(admin)).andExpect(jsonPath("$", hasSize(3)));
+
+        assertThat(statistics.getPrepareStatementCount()).isEqualTo(2);
+    }
+
+    @Test
+    void theAdministratorSeesAnEmptyListBeforeTheFirstOrder() throws Exception {
+        mvc.perform(get("/api/admin/orders").session(Accounts.administrator(mvc, "admin@example.com")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", empty()));
+    }
+
+    @Test
+    void onlyTheAdministratorSeesTheOrdersOfEverybody() throws Exception {
+        mvc.perform(get("/api/admin/orders").session(ana)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/admin/orders")).andExpect(status().isUnauthorized());
     }
 
     private int placedOrder(MockHttpSession session) throws Exception {

@@ -3,8 +3,7 @@ import { requireRole } from '../auth/auth.js';
 import { el } from '../dom.js';
 import { dateTime, money } from '../format.js';
 import { showLayout } from '../layout.js';
-
-const STATUS = { RECEIVED: 'Recibido' };
+import { orderItems, orderStatus } from './order-view.js';
 
 showLayout();
 
@@ -31,7 +30,7 @@ function orderRow(order) {
         el('summary', {},
             el('span', { className: 'order-number' }, `Pedido ${order.id}`),
             el('span', {}, dateTime(order.createdAt)),
-            el('span', { className: 'order-status' }, STATUS[order.status]),
+            orderStatus(order),
             el('span', { className: 'price' }, money(order.totalAmount))),
         items);
     row.addEventListener('toggle', () => showItems(order.id, items), { once: true });
@@ -41,12 +40,7 @@ function orderRow(order) {
 
 async function showItems(orderId, container) {
     try {
-        const order = await api.get(`/api/orders/${orderId}`);
-        container.replaceChildren(el('ul', { className: 'price-list' }, ...order.items.map(item =>
-            el('li', { className: 'price-row' },
-                el('span', {}, `${item.quantity} × ${item.itemName}, ${item.variantName}`,
-                    el('small', {}, `${money(item.unitPrice)} cada uno`)),
-                el('span', { className: 'price' }, money(item.subtotal))))));
+        container.replaceChildren(orderItems(await api.get(`/api/orders/${orderId}`)));
     } catch (error) {
         container.textContent = error.message;
     }
