@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La Pollería</title>
+    <link rel="icon" href="/img/favicon.svg">
+    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script defer src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/js/home.js"></script>
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main>
+    <section class="hero">
+        <div class="container">
+            <div>
+                <h1>Pollo a la brasa con todas sus cremas</h1>
+                <p>Un día entero en adobo y dorado al carbón. Elige tu porción y arma tu pedido.</p>
+                <a class="btn btn-primary btn-lg" href="#carta">Ver la carta</a>
+            </div>
+            <img src="/img/brasa.svg" width="600" height="440" alt="Pollos dorándose en el horno de brasas">
+        </div>
+    </section>
+    <div class="drip"></div>
+    <section id="carta" class="container" aria-label="Carta">
+        <nav id="category-nav" class="category-nav" aria-label="Categorías"></nav>
+        <div id="menu-content"><p>Cargando la carta…</p></div>
+    </section>
+</main>
+<button id="cart-open" type="button" class="btn btn-primary btn-lg cart-open" data-bs-toggle="offcanvas" data-bs-target="#cart" hidden></button>
+<p id="cart-status" role="status" class="visually-hidden"></p>
+<aside id="cart" class="offcanvas offcanvas-end" tabindex="-1" aria-labelledby="cart-title">
+    <div class="offcanvas-header">
+        <h2 id="cart-title" class="mb-0">Tu pedido</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body">
+        <p id="cart-empty">Tu pedido está vacío. Elige algo de la carta.</p>
+        <ul id="cart-lines" class="list-unstyled"></ul>
+    </div>
+    <div id="cart-footer" class="cart-footer">
+        <p class="d-flex justify-content-between fs-4 mb-2">Total <span id="cart-total" class="price"></span></p>
+        <p id="cart-notice" role="alert" class="text-danger"></p>
+        <button id="cart-send" type="button" class="btn btn-primary btn-lg w-100">Enviar pedido</button>
+    </div>
+</aside>
+<footer id="site-footer" class="site-footer"></footer>
+<noscript><p class="container">Esta página necesita JavaScript.</p></noscript>
+</body>
+</html>

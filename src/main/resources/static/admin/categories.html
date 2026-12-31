@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categorías | La Pollería</title>
+    <link rel="icon" href="/img/favicon.svg">
+    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="module" src="/js/admin/categories.js"></script>
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main class="container page">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h1 class="mb-2">Categorías</h1>
+            <p class="mb-0">Al ocultar una categoría salen de la carta todos sus productos.</p>
+        </div>
+        <button id="create" type="button" class="btn btn-primary">Nueva categoría</button>
+    </div>
+    <p id="status" role="status" class="status"></p>
+    <ul id="categories" class="list-unstyled"></ul>
+</main>
+<footer id="site-footer" class="site-footer"></footer>
+<noscript><p class="container">Esta página necesita JavaScript.</p></noscript>
+</body>
+</html>

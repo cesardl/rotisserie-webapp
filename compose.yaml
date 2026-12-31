@@ -1,0 +1,55 @@
+# Everything runs on this computer. Copy .env.example to .env first.
+services:
+  # "mvn spring-boot:run" starts it when needed and leaves it running.
+  postgres:
+    image: postgres:18.7
+    container_name: polleria-postgres
+    environment:
+      POSTGRES_DB: polleria
+      POSTGRES_USER: polleria
+      POSTGRES_PASSWORD: ${POLLERIA_DB_PASSWORD:?set it in .env}
+    ports:
+      # Only this computer can connect.
+      - "127.0.0.1:${POLLERIA_DB_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: while the image creates the database, it only answers on the local socket.
+      test: pg_isready -h 127.0.0.1 -U polleria -d polleria
+      interval: 5s
+      retries: 10
+
+  # The packaged application:
+  #   mvn package
+  #   docker compose --profile app up -d --build --wait
+  # It uses the port of "mvn spring-boot:run", so only one of them can run at a time.
+  app:
+    profiles: [app]
+    build: .
+    image: polleria-app
+    container_name: polleria-app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/polleria
+      SPRING_DATASOURCE_USERNAME: polleria
+      SPRING_DATASOURCE_PASSWORD: ${POLLERIA_DB_PASSWORD}
+      POLLERIA_ADMIN_EMAIL: ${POLLERIA_ADMIN_EMAIL:-}
+      POLLERIA_ADMIN_PASSWORD: ${POLLERIA_ADMIN_PASSWORD:-}
+      # The sample menu, as in development.
+      SPRING_FLYWAY_LOCATIONS: classpath:db/migration,classpath:db/sample
+      # Believe the gateway when it says that the request came over HTTPS.
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+    ports:
+      # This computer only. Other devices come in over HTTPS, through the Nginx gateway kept outside
+      # this repository.
+      - "127.0.0.1:8286:8080"
+    healthcheck:
+      # Public, and it reads the database.
+      test: curl -fs http://127.0.0.1:8080/api/catalog/categories
+      start_period: 1m
+      start_interval: 1s
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

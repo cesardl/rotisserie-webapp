@@ -1,0 +1,522 @@
+/* The colors are the sauces on the table: ají amarillo and huacatay, on white and charcoal. */
+@font-face {
+    font-family: Rubik;
+    src: url(/webjars/fontsource-variable__rubik/files/rubik-latin-wght-normal.woff2) format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+}
+
+:root {
+    --aji: #ffc20e;
+    --aji-soft: #fff1c2;
+    --huacatay: #1f6b3a;
+    --huacatay-dark: #17522c;
+    --carbon: #2a2622;
+    --ash: #5f5a54;
+    --line: #d9ddd4;
+
+    --bs-body-font-family: Rubik, system-ui, sans-serif;
+    --bs-body-color: var(--carbon);
+    --bs-link-color: var(--huacatay);
+    --bs-link-hover-color: var(--huacatay-dark);
+    --bs-link-color-rgb: 31, 107, 58;
+    --bs-link-hover-color-rgb: 23, 82, 44;
+    --bs-border-color: var(--line);
+    --bs-secondary-color: var(--ash);
+}
+
+html {
+    scroll-padding-top: 8.5rem;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, .display-name {
+    font-weight: 900;
+    letter-spacing: -.015em;
+    line-height: 1.02;
+}
+
+h3 {
+    font-weight: 700;
+}
+
+:focus-visible {
+    outline: 3px solid var(--carbon);
+    outline-offset: 2px;
+}
+
+/* ---------- Bootstrap in the colors of the house */
+
+.btn {
+    --bs-btn-font-weight: 600;
+    --bs-btn-border-radius: .6rem;
+    --bs-btn-border-radius-lg: .7rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--huacatay);
+    --bs-btn-border-color: var(--huacatay);
+    --bs-btn-hover-bg: var(--huacatay-dark);
+    --bs-btn-hover-border-color: var(--huacatay-dark);
+    --bs-btn-active-bg: var(--huacatay-dark);
+    --bs-btn-active-border-color: var(--huacatay-dark);
+    --bs-btn-disabled-bg: var(--huacatay);
+    --bs-btn-disabled-border-color: var(--huacatay);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--huacatay);
+    --bs-btn-border-color: var(--huacatay);
+    --bs-btn-hover-bg: var(--huacatay);
+    --bs-btn-hover-border-color: var(--huacatay);
+    --bs-btn-active-bg: var(--huacatay);
+    --bs-btn-active-border-color: var(--huacatay);
+}
+
+.form-control, .form-select, .form-check-input {
+    border-color: #857f78;
+}
+
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: var(--huacatay);
+    box-shadow: 0 0 0 .2rem rgb(31 107 58 / .25);
+}
+
+.form-check-input:checked {
+    background-color: var(--huacatay);
+    border-color: var(--huacatay);
+}
+
+/* ---------- Header and footer */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    min-height: 4rem;
+    background: var(--aji);
+}
+
+.site-header .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1.25rem;
+    min-height: 4rem;
+}
+
+.brand {
+    margin-right: auto;
+    color: var(--carbon);
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    text-decoration: none;
+}
+
+.site-header .nav-link {
+    padding: .5rem 0;
+    color: var(--carbon);
+    font-weight: 500;
+}
+
+.site-header .nav-link:hover, .site-header .nav-link[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: .35em;
+}
+
+.site-footer {
+    margin-top: 5rem;
+    padding: 2rem 0;
+    background: var(--carbon);
+    color: #fff;
+}
+
+/* ---------- Landing page */
+
+.hero {
+    overflow: hidden;
+    background: var(--aji);
+}
+
+.hero .container {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    padding-top: 1rem;
+    padding-bottom: 1.75rem;
+}
+
+.hero h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.6rem, 1.6rem + 4vw, 4.25rem);
+}
+
+.hero p {
+    max-width: 30rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.hero img {
+    height: auto;
+    width: 100%;
+    max-width: 30rem;
+    justify-self: center;
+}
+
+/* Huacatay runs over the edge of the counter, into the menu. */
+.drip {
+    height: 8.125rem;
+    background: url(/img/drip.svg) 50% 0 / 1440px 130px repeat-x;
+}
+
+@media (min-width: 992px) {
+    .hero .container {
+        grid-template-columns: 1.05fr 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .drip {
+        height: 5.5rem;
+        background-size: 975px 88px;
+    }
+
+    html {
+        scroll-padding-top: 10rem;
+    }
+}
+
+/* ---------- Menu */
+
+.category-nav {
+    position: sticky;
+    top: 4rem;
+    z-index: 1010;
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    padding: .75rem 0;
+    background: #fff;
+    scrollbar-width: thin;
+}
+
+.category-nav a {
+    flex: none;
+    padding: .45rem .9rem;
+    border: 2px solid var(--huacatay);
+    border-radius: 2rem;
+    color: var(--huacatay);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.category-nav a:hover {
+    background: var(--huacatay);
+    color: #fff;
+}
+
+.menu-category {
+    padding-top: 2.5rem;
+}
+
+.menu-category h2 {
+    margin-bottom: .35rem;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.dish {
+    --bs-card-border-color: var(--line);
+    --bs-card-border-radius: 1rem;
+    --bs-card-inner-border-radius: calc(1rem - 1px);
+    height: 100%;
+}
+
+.dish .card-img-top {
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    background: var(--aji-soft);
+}
+
+.dish .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+}
+
+.dish h3 {
+    margin-bottom: .35rem;
+    font-size: 1.4rem;
+}
+
+.dish .description {
+    color: var(--ash);
+}
+
+/* Name, dotted line, price: like a printed menu. */
+.price-list {
+    margin: 0 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.price-row {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .4rem 0;
+}
+
+/* Rows to choose from. */
+label.price-row {
+    cursor: pointer;
+}
+
+label.price-row:hover {
+    color: var(--huacatay);
+}
+
+.price-row .form-check-input {
+    flex: none;
+    margin: 0;
+    align-self: center;
+}
+
+.order-form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.quantity {
+    flex: none;
+    width: 8.5rem;
+}
+
+.quantity .form-control {
+    padding: .375rem 0;
+    text-align: center;
+    appearance: textfield;
+}
+
+.quantity .form-control::-webkit-inner-spin-button {
+    display: none;
+}
+
+.price-row::after {
+    flex: 1;
+    order: 1;
+    min-width: 1rem;
+    border-bottom: 2px dotted var(--ash);
+    content: "";
+    opacity: .5;
+}
+
+.price-row .price {
+    order: 2;
+}
+
+.price-row small {
+    display: block;
+    color: var(--ash);
+}
+
+.price {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ---------- Order */
+
+.cart-open {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1020;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 .25rem 1rem rgb(42 38 34 / .35);
+}
+
+.cart-line {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .75rem 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-line .btn-link {
+    justify-self: end;
+}
+
+.cart-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.order {
+    border-bottom: 1px solid var(--line);
+}
+
+.order summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+    padding: 1rem 0;
+    cursor: pointer;
+}
+
+.order summary::after {
+    color: var(--huacatay);
+    content: "Ver detalle";
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.order[open] summary::after {
+    content: "Ocultar";
+}
+
+.order-number {
+    flex-basis: 100%;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.order-items {
+    max-width: 40rem;
+    padding-bottom: 1.5rem;
+}
+
+.confirmation {
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    background: var(--aji);
+}
+
+@media (min-width: 768px) {
+    .order summary {
+        display: grid;
+        grid-template-columns: 9rem 1fr auto 7rem 6rem;
+        align-items: baseline;
+    }
+
+    .order .price {
+        text-align: right;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cart-open {
+        right: .75rem;
+        bottom: .75rem;
+        left: .75rem;
+    }
+}
+
+/* ---------- Pages with a form or a list */
+
+.page {
+    padding-top: 2.5rem;
+}
+
+.page h1 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+}
+
+.narrow {
+    max-width: 30rem;
+}
+
+/* ---------- Administration */
+
+.status {
+    min-height: 1.5rem;
+    color: var(--huacatay);
+    font-weight: 600;
+}
+
+.admin-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-actions {
+    display: flex;
+    gap: .5rem;
+}
+
+.admin-actions .btn {
+    min-width: 5rem;
+}
+
+@media (max-width: 575.98px) {
+    .admin-actions {
+        flex-basis: 100%;
+    }
+}
+
+.admin-product {
+    display: grid;
+    gap: .5rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.admin-product img {
+    width: 100%;
+    max-width: 10rem;
+    aspect-ratio: 8 / 5;
+    border-radius: .6rem;
+    object-fit: cover;
+    background: var(--aji-soft);
+}
+
+.hidden-mark {
+    padding: .15rem .5rem;
+    border-radius: .3rem;
+    background: var(--carbon);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: middle;
+}
+
+.form-dialog {
+    width: min(34rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 1rem;
+}
+
+.form-dialog::backdrop {
+    background: rgb(42 38 34 / .6);
+}
+
+.form-dialog h2 {
+    margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .admin-product {
+        grid-template-columns: 10rem 1fr;
+    }
+}

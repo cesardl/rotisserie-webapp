@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, test and start
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # At job level so that the "if" of the analysis can see it. Empty on pull requests from forks and Dependabot.
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # SonarQube needs the whole history to tell new code from old
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # The tests start their own PostgreSQL through Testcontainers.
+      - name: Build and test
+        run: mvn -B -ntp clean verify
+
+      # The image is healthy once it has created an empty database and can read the menu from it.
+      - name: Start the packaged application
+        env:
+          # Only for the throwaway database of this step.
+          POLLERIA_DB_PASSWORD: ci-only
+        run: docker compose --profile app up -d --build --wait || { docker compose --profile app logs; exit 1; }
+
+      - name: SonarQube analysis
+        if: env.SONAR_TOKEN != ''
+        run: mvn -B -ntp sonar:sonar
+
+  # Sends the whole Maven dependency tree, so Dependabot also sees the transitive dependencies.
+  dependency-graph:
+    name: Submit dependency graph
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - uses: advanced-security/maven-dependency-submission-action@a64327a7329c9939cf675e458452febe1894a70c # v6.0.1
