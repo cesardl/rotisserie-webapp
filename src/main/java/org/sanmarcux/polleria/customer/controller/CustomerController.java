@@ -34,7 +34,7 @@ class CustomerController {
     }
 
     @GetMapping("/me")
-    @Operation(summary = "The signed-in customer")
+    @Operation(summary = "The signed-in customer", description = "What they registered, except the password.")
     CustomerProfile me(Principal user) {
         return customers.findByUserId(Long.parseLong(user.getName()));
     }

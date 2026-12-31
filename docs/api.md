@@ -8,7 +8,7 @@ OpenAPI at `/v3/api-docs`. To try the protected operations there, sign in on `/l
 | `GET /api/catalog/categories` | anyone | Active categories |
 | `GET /api/catalog/items` | anyone | Items on the menu, each with its variants and prices |
 | `POST /api/customers` | anyone | Register |
-| `GET /api/customers/me` | customer | Own profile |
+| `GET /api/customers/me` | customer | Own profile: what they registered, except the password |
 | `GET /api/auth/session` | anyone | Who is signed in |
 | `POST /api/auth/login` | anyone | Sign in |
 | `POST /api/auth/logout` | anyone | Sign out |

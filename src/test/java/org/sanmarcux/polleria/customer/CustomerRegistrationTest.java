@@ -6,6 +6,7 @@ import static org.sanmarcux.polleria.Accounts.register;
 import static org.sanmarcux.polleria.Csrf.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -25,6 +26,7 @@ import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import tools.jackson.databind.json.JsonMapper;
@@ -40,17 +42,30 @@ class CustomerRegistrationTest {
     @Autowired
     private JsonMapper json;
 
+    /** The comparison is strict: nothing else, such as the password, may appear in the profile. */
     @Test
     void createsTheAccountAndTheProfile() throws Exception {
         var session = Accounts.customer(mvc, "Ana@Example.com");
 
         mvc.perform(get("/api/customers/me").session(session))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.firstName").value("Ana"))
-                .andExpect(jsonPath("$.lastName").value("Quispe"))
-                .andExpect(jsonPath("$.phoneNumber").value("999 888 777"));
+                .andExpect(content().json("""
+                        {"id": 1, "firstName": "Ana", "lastName": "Quispe", "phoneNumber": "999 888 777",
+                         "email": "ana@example.com"}""", JsonCompareMode.STRICT));
         assertThat(jdbc.sql("SELECT email FROM app_user").query(String.class).single())
                 .isEqualTo("ana@example.com");
+    }
+
+    @Test
+    void customersOnlySeeTheirOwnProfile() throws Exception {
+        var ana = Accounts.customer(mvc, "ana@example.com");
+        var luis = Accounts.customer(mvc, "luis@example.com");
+        var admin = Accounts.administrator(mvc, "admin@example.com");
+
+        mvc.perform(get("/api/customers/me").session(ana)).andExpect(jsonPath("$.email").value("ana@example.com"));
+        mvc.perform(get("/api/customers/me").session(luis)).andExpect(jsonPath("$.email").value("luis@example.com"));
+        mvc.perform(get("/api/customers/me").session(admin)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/customers/me")).andExpect(status().isUnauthorized());
     }
 
     @Test

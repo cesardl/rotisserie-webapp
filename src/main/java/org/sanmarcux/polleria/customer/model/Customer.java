@@ -40,6 +40,10 @@ public class Customer {
         return id;
     }
 
+    public Long getUserId() {
+        return userId;
+    }
+
     public String getFirstName() {
         return firstName;
     }

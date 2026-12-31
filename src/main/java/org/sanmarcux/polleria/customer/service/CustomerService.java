@@ -29,11 +29,11 @@ public class CustomerService {
 
     @Transactional(readOnly = true)
     public CustomerProfile findByUserId(long userId) {
-        return customers.findByUserId(userId).map(CustomerService::profile).orElseThrow();
+        return customers.findByUserId(userId).map(this::profile).orElseThrow();
     }
 
-    private static CustomerProfile profile(Customer customer) {
+    private CustomerProfile profile(Customer customer) {
         return new CustomerProfile(customer.getId(), customer.getFirstName(), customer.getLastName(),
-                customer.getPhoneNumber());
+                customer.getPhoneNumber(), accounts.emailOf(customer.getUserId()));
     }
 }
