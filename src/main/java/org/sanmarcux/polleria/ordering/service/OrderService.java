@@ -1,5 +1,6 @@
 package org.sanmarcux.polleria.ordering.service;
 
+import java.time.ZoneId;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -17,6 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 /** Every method works on behalf of a signed-in user, who only reaches their own orders. */
 @Service
 public class OrderService {
+
+    /** The clock of the restaurant, wherever the server runs. */
+    static final ZoneId PERU = ZoneId.of("America/Lima");
 
     private final OrderRepository orders;
     private final MenuService menu;
@@ -61,6 +65,7 @@ public class OrderService {
                 .map(item -> new OrderDetails.Item(item.getItemName(), item.getVariantName(), item.getQuantity(),
                         item.getUnitPrice(), item.getSubtotal()))
                 .toList();
-        return new OrderDetails(order.getId(), order.getStatus(), order.getTotalAmount(), order.getCreatedAt(), items);
+        return new OrderDetails(order.getId(), order.getStatus(), order.getTotalAmount(),
+                order.getCreatedAt().atZone(PERU).toOffsetDateTime(), items);
     }
 }

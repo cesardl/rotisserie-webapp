@@ -91,6 +91,15 @@ class OrderTest {
                 .andExpect(jsonPath("$[0].items[0].unitPrice").value(74.90));
     }
 
+    @Test
+    void datesAreInPeruTime() throws Exception {
+        placedOrder(ana);
+        jdbc.sql("UPDATE orders SET created_at = '2026-12-31 01:15:38+00'").update();
+
+        mvc.perform(get("/api/orders").session(ana))
+                .andExpect(jsonPath("$[0].createdAt").value("2026-12-30T20:15:38-05:00"));
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {
             "UPDATE menu_item_variant SET active = FALSE WHERE id = 1",

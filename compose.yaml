@@ -4,7 +4,11 @@ services:
   postgres:
     image: postgres:18.7
     container_name: polleria-postgres
+    # TZ sets the clock of the container. PostgreSQL ignores it once it has data, because it keeps the
+    # time zone in which they were created.
+    command: postgres -c timezone=America/Lima -c log_timezone=America/Lima
     environment:
+      TZ: America/Lima
       POSTGRES_DB: polleria
       POSTGRES_USER: polleria
       POSTGRES_PASSWORD: ${POLLERIA_DB_PASSWORD:?set it in .env}
@@ -29,6 +33,7 @@ services:
     image: polleria-app
     container_name: polleria-app
     environment:
+      TZ: America/Lima
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/polleria
       SPRING_DATASOURCE_USERNAME: polleria
       SPRING_DATASOURCE_PASSWORD: ${POLLERIA_DB_PASSWORD}
