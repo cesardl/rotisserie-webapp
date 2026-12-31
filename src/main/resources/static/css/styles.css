@@ -123,6 +123,17 @@ h3 {
     text-decoration: none;
 }
 
+/* Whose account it is. It takes the space between the name of the house and the links. */
+.greeting {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .site-header .nav-link {
     padding: .5rem 0;
     color: var(--carbon);
@@ -133,6 +144,17 @@ h3 {
     text-decoration: underline;
     text-decoration-thickness: 3px;
     text-underline-offset: .35em;
+}
+
+/* On small screens, the links of whoever is signed in go below, and the categories stick under both lines. */
+@media (max-width: 767.98px) {
+    .greeting + nav {
+        flex-basis: 100%;
+    }
+
+    .site-header:has(.greeting) + main .category-nav {
+        top: 5rem;
+    }
 }
 
 .site-footer {

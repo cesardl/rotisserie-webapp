@@ -82,6 +82,9 @@ They live in `src/main/resources/static`. Each page loads one JavaScript module,
 
 `el()` in `dom.js` inserts text as text, never as HTML, so names from the database cannot run scripts.
 
+The header greets whoever is signed in. The session only has the role and the email, because names belong to `customer`.
+So the header asks for the profile of customers, and greets administrators by their email.
+
 The colors are the sauces on the table, declared at the top of `css/styles.css`: yellow for *ají amarillo* and green for
 *huacatay*.
 

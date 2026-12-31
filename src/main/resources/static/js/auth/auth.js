@@ -4,6 +4,9 @@ import { cart } from '../cart/cart.js';
 /** Resolves to { role, email }: "ADMIN", "CUSTOMER", or null when nobody is signed in. */
 export const session = api.get('/api/auth/session');
 
+/** Resolves to what the signed-in customer registered, or null for anybody else. */
+export const profile = session.then(({ role }) => role === 'CUSTOMER' ? api.get('/api/customers/me') : null);
+
 export function logIn(email, password) {
     return api.postForm('/api/auth/login', { username: email, password });
 }

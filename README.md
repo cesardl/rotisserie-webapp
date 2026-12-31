@@ -3,7 +3,7 @@
 Digital platform for a Peruvian pollería, the restaurant of the *pollo a la brasa*. Release 1 covers:
 
 - **Visitors** browse the menu, with the sizes and prices of each product.
-- **Customers** register, build an order, send it and review their past orders.
+- **Customers** register, build an order, send it and review their past orders and their own data.
 - **The administrator** maintains categories, products, options and prices, and hides what is not on sale.
 
 It replaces an academic App Engine application, which stays in the Git history up to commit `25c22e7`.
