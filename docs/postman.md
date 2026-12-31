@@ -1,11 +1,11 @@
 # Testing the API with Postman
 
-Twenty requests that cover the whole API, in an order that works. [api.md](api.md) explains sessions and errors.
+Twenty-three requests that cover the whole API, in an order that works. [api.md](api.md) explains sessions and errors.
 
 They use the address of the HTTPS gateway. Without it, replace `https://rotisserie.lab.cesardl.dev` with
 `http://localhost:8286`.
 
-**They write to the database of the running application, and the API has no DELETE.** The customer, order, category and
+**They write to the database of the running application, and the API has no DELETE.** The customer, orders, category and
 product created here stay there. The category, product and variant are inactive, so the menu does not show them.
 
 ## The token
@@ -44,7 +44,7 @@ To build it by hand instead:
 The script only saves the token. Each POST and PUT also needs the header `X-XSRF-TOKEN` with the value `{{xsrf}}`: the
 curls include it, but a request typed by hand does not.
 
-Requests 13, 16 and 18 also have a script of their own, which saves the new id for the requests after them.
+Requests 7, 16, 19 and 21 also have a script of their own, which saves the new id for the requests after them.
 
 ## Public
 
@@ -72,7 +72,7 @@ curl --request GET 'https://rotisserie.lab.cesardl.dev/api/catalog/items'
 
 ## Customer
 
-Send request 1, then 4 to 9.
+Send request 1, then 4 to 10. After 8, send 7 again, so that the administrator has an order to work with.
 
 ### 4. Register (201)
 
@@ -121,13 +121,28 @@ curl --request POST 'https://rotisserie.lab.cesardl.dev/api/orders' \
 }'
 ```
 
-### 8. My orders (200)
+**Scripts > Post-response** of this request:
+
+```js
+pm.collectionVariables.set('orderId', pm.response.json().id);
+```
+
+### 8. Reject my order (200)
+
+It is final, and only possible before paying.
+
+```shell
+curl --request POST 'https://rotisserie.lab.cesardl.dev/api/orders/{{orderId}}/rejection' \
+--header 'X-XSRF-TOKEN: {{xsrf}}'
+```
+
+### 9. My orders (200)
 
 ```shell
 curl --request GET 'https://rotisserie.lab.cesardl.dev/api/orders'
 ```
 
-### 9. Sign out (204)
+### 10. Sign out (204)
 
 ```shell
 curl --request POST 'https://rotisserie.lab.cesardl.dev/api/auth/logout' \
@@ -136,9 +151,9 @@ curl --request POST 'https://rotisserie.lab.cesardl.dev/api/auth/logout' \
 
 ## Administrator
 
-Send request 1 again, then 10 to 20. To repeat 13 or 16, change the name: one that already exists gives 409.
+Send request 1 again, then 11 to 23. To repeat 16 or 19, change the name: one that already exists gives 409.
 
-### 10. Sign in as the administrator (204)
+### 11. Sign in as the administrator (204)
 
 ```shell
 curl --request POST 'https://rotisserie.lab.cesardl.dev/api/auth/login' \
@@ -147,19 +162,39 @@ curl --request POST 'https://rotisserie.lab.cesardl.dev/api/auth/login' \
 --data-urlencode 'password={{adminPassword}}'
 ```
 
-### 11. All orders (200)
+### 12. All orders (200)
 
 ```shell
 curl --request GET 'https://rotisserie.lab.cesardl.dev/api/admin/orders'
 ```
 
-### 12. All categories (200)
+### 13. Change the status of an order (200)
+
+The one of the last request 7. After `PROCESSING` come `DELIVERED` and `PAID`, and before paying it can also be `REJECTED`.
+Any other step gives 409.
+
+```shell
+curl --request PUT 'https://rotisserie.lab.cesardl.dev/api/admin/orders/{{orderId}}/status' \
+--header 'X-XSRF-TOKEN: {{xsrf}}' \
+--header 'Content-Type: application/json' \
+--data '{
+    "status": "PROCESSING"
+}'
+```
+
+### 14. Figures of the dashboard (200)
+
+```shell
+curl --request GET 'https://rotisserie.lab.cesardl.dev/api/admin/orders/statistics'
+```
+
+### 15. All categories (200)
 
 ```shell
 curl --request GET 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/categories'
 ```
 
-### 13. Create a category (201)
+### 16. Create a category (201)
 
 ```shell
 curl --request POST 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/categories' \
@@ -179,7 +214,7 @@ curl --request POST 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/catego
 pm.collectionVariables.set('categoryId', pm.response.json().id);
 ```
 
-### 14. Update the category (200)
+### 17. Update the category (200)
 
 A PUT replaces every field.
 
@@ -195,13 +230,13 @@ curl --request PUT 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/categor
 }'
 ```
 
-### 15. All products (200)
+### 18. All products (200)
 
 ```shell
 curl --request GET 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/items'
 ```
 
-### 16. Create a product (201)
+### 19. Create a product (201)
 
 ```shell
 curl --request POST 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/items' \
@@ -223,7 +258,7 @@ curl --request POST 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/items'
 pm.collectionVariables.set('itemId', pm.response.json().id);
 ```
 
-### 17. Update the product (200)
+### 20. Update the product (200)
 
 ```shell
 curl --request PUT 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/items/{{itemId}}' \
@@ -239,7 +274,7 @@ curl --request PUT 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/items/{
 }'
 ```
 
-### 18. Add a variant with its price (201)
+### 21. Add a variant with its price (201)
 
 ```shell
 curl --request POST 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/items/{{itemId}}/variants' \
@@ -259,7 +294,7 @@ curl --request POST 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/items/
 pm.collectionVariables.set('variantId', pm.response.json().id);
 ```
 
-### 19. Update the variant (200)
+### 22. Update the variant (200)
 
 ```shell
 curl --request PUT 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/variants/{{variantId}}' \
@@ -273,7 +308,7 @@ curl --request PUT 'https://rotisserie.lab.cesardl.dev/api/admin/catalog/variant
 }'
 ```
 
-### 20. Sign out (204)
+### 23. Sign out (204)
 
 ```shell
 curl --request POST 'https://rotisserie.lab.cesardl.dev/api/auth/logout' \
@@ -286,4 +321,4 @@ curl --request POST 'https://rotisserie.lab.cesardl.dev/api/auth/logout' \
 |---|---|
 | 401 | Not signed in, the session ended, or the password is wrong |
 | 403 | On a POST or PUT, first check the token: send request 1 and try again. Otherwise, the account has another role |
-| 409 | The name or email is taken, or a product left the menu |
+| 409 | The name or email is taken, a product left the menu, or the order cannot take that step |

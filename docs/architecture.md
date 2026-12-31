@@ -21,8 +21,8 @@ flowchart LR
 | `identity` | Accounts, roles, password hashing, login lookup, creation of the first administrator |
 | `customer` | Registration, the customer's own profile, and whom to contact about an order |
 | `catalog` | Categories, items and variants: the public menu (`MenuService`) and its maintenance (`CatalogAdministrationService`) |
-| `ordering` | Placing orders, their amounts and each customer's history (`OrderService`), and every order for the administrator (`OrderAdministrationService`) |
-| `config` | Security rules and the API description |
+| `ordering` | Placing orders, their amounts and each customer's history (`OrderService`), every order and its status for the administrator (`OrderAdministrationService`), and the figures of the dashboard (`OrderStatisticsService`) |
+| `config` | Security rules, the first page of each role (`HomeController`) and the API description |
 | `shared` | Error format and the password rule, used by several modules |
 
 Inside a module, packages follow the layers:
@@ -49,7 +49,8 @@ to notify an order, that is the moment to extract an interface.
 - `/api/admin/**` needs `ADMIN`; `/api/orders/**` and the customer's profile need `CUSTOMER`. The administrator does not
   place orders.
 - Pages are public files without data. They hide what a role cannot use, but only the API decides.
-- Customers only get their own orders: no request names whose they are.
+- Customers only reach their own orders: every query includes the customer of the session. Somebody else's order answers
+  404, like one that does not exist.
 - Every POST and PUT carries a CSRF token.
 - Passwords are stored with bcrypt. A wrong password and an unknown email get the same answer.
 - The Content Security Policy only allows the application's own scripts and styles. Inline ones do not run.
@@ -66,13 +67,62 @@ to notify an order, that is the moment to extract an interface.
 4. `Order` calculates the subtotals and the total with exact decimals.
 5. The order keeps a copy of the names and prices, so later changes to the menu do not alter it.
 
-The administrator sees every order with its items and the customer's name and phone number, but cannot change it.
+The administrator sees every order with its items and the customer's name and phone number. Once placed, only the status of
+an order changes.
 
-Orders have one status, `RECEIVED`. The next ones belong to whoever builds the kitchen's side.
+## Order statuses
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> RECEIVED
+    RECEIVED --> PROCESSING
+    PROCESSING --> DELIVERED
+    DELIVERED --> PAID
+    RECEIVED --> REJECTED
+    PROCESSING --> REJECTED
+    DELIVERED --> REJECTED
+    PAID --> [*]
+    REJECTED --> [*]
+```
+
+| Status | On the pages | When |
+|---|---|---|
+| `RECEIVED` | Recibido | The customer places the order |
+| `PROCESSING` | En preparación | The kitchen starts |
+| `DELIVERED` | Entregado | The customer gets the food |
+| `PAID` | Pagado | The customer pays the total |
+| `REJECTED` | Rechazado | Somebody rejects it, at any moment before paying |
+
+- `OrderStatus` says which step can follow each one, and `Order` applies it, so no service can skip the rule. Any other
+  step answers 409.
+- The administrator takes orders forward, one step at a time, or rejects them. Customers can only reject their own.
+- An order is locked while its status changes. If two people act at once, the second one gets a 409.
+
+## Dashboard
+
+`OrderStatisticsService` calculates the figures from the orders on every visit. The statuses and the two amounts cover all
+the orders; the days, hours and products, only the last 30 days.
+
+Rejected orders count too, because they were placed. Only the confirmed amount depends on the status: it is that of the
+paid orders.
+
+## Peru time
+
+The restaurant is in Peru, so its days and hours are those of `America/Lima`:
+
+- Dates are stored as exact moments. The API answers with the time of Peru and its offset, `-05:00`.
+- The code always names the time zone, `OrderService.PERU`, so the figures are the same on a computer with another one,
+  such as those of GitHub Actions.
+- In `compose.yaml`, `TZ` sets the clock and the logs of both containers. PostgreSQL also needs its own setting, because a
+  database keeps the time zone in which it was created.
 
 ## Pages
 
 They live in `src/main/resources/static`. Each page loads one JavaScript module, and there is no build step.
+
+`/` is the first page of each role: the dashboard in an administrator's session, the menu for everybody else. The server
+decides it. The menu is also at `/index.html`, which the administrator opens from the products page.
 
 | Folder | Content |
 |---|---|
@@ -86,7 +136,11 @@ The header greets whoever is signed in. The session only has the role and the em
 So the header asks for the profile of customers, and greets administrators by their email.
 
 The colors are the sauces on the table, declared at the top of `css/styles.css`: yellow for *ají amarillo* and green for
-*huacatay*.
+*huacatay*. Those of the statuses are in `js/orders/order-view.js`, with their names. They were chosen to be told apart with
+color blindness, and always go next to the name.
+
+Chart.js draws the dashboard. It comes from Maven, like Bootstrap. A chart is only a picture for a screen reader, so each
+one also has its figures in a table.
 
 Code, comments and documentation are in English; what users read is in Spanish.
 

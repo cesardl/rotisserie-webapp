@@ -185,6 +185,17 @@
         },
         {
           "name": "7. Place an order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('orderId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -220,7 +231,79 @@
           "response": []
         },
         {
-          "name": "8. My orders",
+          "name": "8. Reject my order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-XSRF-TOKEN",
+                "value": "{{xsrf}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseURL}}/api/orders/{{orderId}}/rejection",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "rejection"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7. Place an order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('orderId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-XSRF-TOKEN",
+                "value": "{{xsrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseURL}}/api/orders",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"items\": [\n        { \"variantId\": 1, \"quantity\": 2 }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "9. My orders",
           "request": {
             "method": "GET",
             "header": [],
@@ -238,7 +321,7 @@
           "response": []
         },
         {
-          "name": "9. Sign out",
+          "name": "10. Sign out",
           "request": {
             "method": "POST",
             "header": [
@@ -286,7 +369,7 @@
           "response": []
         },
         {
-          "name": "10. Sign in as the administrator",
+          "name": "11. Sign in as the administrator",
           "request": {
             "method": "POST",
             "header": [
@@ -325,7 +408,7 @@
           "response": []
         },
         {
-          "name": "11. All orders",
+          "name": "12. All orders",
           "request": {
             "method": "GET",
             "header": [],
@@ -344,7 +427,66 @@
           "response": []
         },
         {
-          "name": "12. All categories",
+          "name": "13. Change the status of an order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-XSRF-TOKEN",
+                "value": "{{xsrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseURL}}/api/admin/orders/{{orderId}}/status",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"PROCESSING\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14. Figures of the dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/api/admin/orders/statistics",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "statistics"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15. All categories",
           "request": {
             "method": "GET",
             "header": [],
@@ -364,7 +506,7 @@
           "response": []
         },
         {
-          "name": "13. Create a category",
+          "name": "16. Create a category",
           "event": [
             {
               "listen": "test",
@@ -413,7 +555,7 @@
           "response": []
         },
         {
-          "name": "14. Update the category",
+          "name": "17. Update the category",
           "request": {
             "method": "PUT",
             "header": [
@@ -452,7 +594,7 @@
           "response": []
         },
         {
-          "name": "15. All products",
+          "name": "18. All products",
           "request": {
             "method": "GET",
             "header": [],
@@ -472,7 +614,7 @@
           "response": []
         },
         {
-          "name": "16. Create a product",
+          "name": "19. Create a product",
           "event": [
             {
               "listen": "test",
@@ -521,7 +663,7 @@
           "response": []
         },
         {
-          "name": "17. Update the product",
+          "name": "20. Update the product",
           "request": {
             "method": "PUT",
             "header": [
@@ -560,7 +702,7 @@
           "response": []
         },
         {
-          "name": "18. Add a variant with its price",
+          "name": "21. Add a variant with its price",
           "event": [
             {
               "listen": "test",
@@ -611,7 +753,7 @@
           "response": []
         },
         {
-          "name": "19. Update the variant",
+          "name": "22. Update the variant",
           "request": {
             "method": "PUT",
             "header": [
@@ -650,7 +792,7 @@
           "response": []
         },
         {
-          "name": "20. Sign out",
+          "name": "23. Sign out",
           "request": {
             "method": "POST",
             "header": [

@@ -40,6 +40,9 @@ and `docs/adr/` have the rest. What matters most when changing code:
 - Services throw `NotFoundException` or `ConflictException`; `ApiExceptionHandler` turns every error into problem details.
 - Open Session in View is off: load what a DTO needs inside the service.
 - Prices always come from the catalog, never from a request. Orders copy names and prices.
+- `OrderStatus.canBecome` is the state machine of the orders, and `Order.changeTo` applies it. Do not check steps elsewhere.
+- Days and hours are those of Peru on any clock: use `OrderService.PERU`, never the time zone of the JVM. CI runs in UTC.
+- `/` depends on the role: `HomeController` opens the dashboard for the administrator, and the menu for the rest.
 - The menu is deactivated, never deleted.
 
 ## Conventions

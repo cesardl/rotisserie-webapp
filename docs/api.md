@@ -6,6 +6,8 @@ sign in on `/login.html` first, in the same browser.
 
 There is no DELETE: setting `active` to `false` takes something off the menu. A PUT replaces every field.
 
+Dates have the time of Peru and its offset: `2026-12-30T20:15:38-05:00`.
+
 ## Sessions
 
 `POST /api/auth/login` takes form fields, `username` (the email) and `password`, and answers 204 with a session cookie.
@@ -34,5 +36,5 @@ All errors have the same format, `application/problem+json` (RFC 9457). `detail`
 | 401 | Not signed in, or wrong credentials |
 | 403 | The role does not allow it, or the CSRF token is missing |
 | 404 | It does not exist |
-| 409 | The name or email is taken, or a product left the menu |
+| 409 | The name or email is taken, a product left the menu, or the order [cannot take that step](architecture.md#order-statuses) |
 | 500 | Unexpected. The details are only in the server log |
