@@ -1,5 +1,9 @@
 package org.sanmarcux.polleria.customer.service;
 
+import java.util.Collection;
+import java.util.Map;
+import java.util.stream.Collectors;
+import org.sanmarcux.polleria.customer.dto.CustomerContact;
 import org.sanmarcux.polleria.customer.dto.CustomerProfile;
 import org.sanmarcux.polleria.customer.dto.CustomerRegistration;
 import org.sanmarcux.polleria.customer.model.Customer;
@@ -30,6 +34,13 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerProfile findByUserId(long userId) {
         return customers.findByUserId(userId).map(this::profile).orElseThrow();
+    }
+
+    /** The contacts of several customers by customer id, in a single query. */
+    @Transactional(readOnly = true)
+    public Map<Long, CustomerContact> contacts(Collection<Long> ids) {
+        return customers.findAllById(ids).stream().collect(Collectors.toMap(Customer::getId, customer ->
+                new CustomerContact(customer.getFirstName(), customer.getLastName(), customer.getPhoneNumber())));
     }
 
     private CustomerProfile profile(Customer customer) {

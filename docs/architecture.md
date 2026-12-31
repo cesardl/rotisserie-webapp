@@ -19,9 +19,9 @@ flowchart LR
 | Package | Responsibility |
 |---|---|
 | `identity` | Accounts, roles, password hashing, login lookup, creation of the first administrator |
-| `customer` | Registration and the customer's profile |
+| `customer` | Registration, the customer's own profile, and whom to contact about an order |
 | `catalog` | Categories, items and variants: the public menu (`MenuService`) and its maintenance (`CatalogAdministrationService`) |
-| `ordering` | Placing orders, their amounts, and each customer's history |
+| `ordering` | Placing orders, their amounts and each customer's history (`OrderService`), and every order for the administrator (`OrderAdministrationService`) |
 | `config` | Security rules and the API description |
 | `shared` | Error format and the password rule, used by several modules |
 
@@ -65,6 +65,8 @@ to notify an order, that is the moment to extract an interface.
    sold and the answer is 409.
 4. `Order` calculates the subtotals and the total with exact decimals.
 5. The order keeps a copy of the names and prices, so later changes to the menu do not alter it.
+
+The administrator sees every order with its items and the customer's name and phone number, but cannot change it.
 
 Orders have one status, `RECEIVED`. The next ones belong to whoever builds the kitchen's side.
 

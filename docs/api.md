@@ -15,6 +15,7 @@ OpenAPI at `/v3/api-docs`. To try the protected operations there, sign in on `/l
 | `POST /api/orders` | customer | Place an order |
 | `GET /api/orders` | customer | Own orders, from the newest |
 | `GET /api/orders/{id}` | customer | One of the own orders |
+| `GET /api/admin/orders` | administrator | Every order with its items and customer, from the newest |
 | `GET`, `POST /api/admin/catalog/categories` | administrator | List all, create |
 | `PUT /api/admin/catalog/categories/{id}` | administrator | Update, show or hide |
 | `GET`, `POST /api/admin/catalog/items` | administrator | List all with their variants, create |

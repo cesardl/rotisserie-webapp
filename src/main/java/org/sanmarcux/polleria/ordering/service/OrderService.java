@@ -68,7 +68,7 @@ public class OrderService {
         return customers.findByUserId(userId).id();
     }
 
-    private static OrderDetails details(Order order) {
+    static OrderDetails details(Order order) {
         var items = order.getItems().stream()
                 .map(item -> new OrderDetails.Item(item.getItemName(), item.getVariantName(), item.getQuantity(),
                         item.getUnitPrice(), item.getSubtotal()))
