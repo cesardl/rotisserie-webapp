@@ -72,17 +72,16 @@ function show({ statuses, totalAmount, confirmedAmount, days, ordersByHour, prod
 
 /** The table repeats the figures, because a chart is only a picture for a screen reader. */
 function card(size, title, unit, { rows, heads, format, chart, empty }) {
-    const canvas = el('canvas', { role: 'img', 'aria-label': `Gráfico: ${title}` });
-    const hasData = rows.some(row => row.value > 0);
-    if (hasData) {
-        new Chart(canvas, chart(rows, format));
-    }
+    const figures = rows.some(row => row.value > 0)
+        ? [el('div', { className: 'chart-canvas' }, draw(title, chart(rows, format))),
+            table(title, heads, rows, format)]
+        : [el('p', { className: 'mb-0' }, empty)];
     return el('div', { className: size }, el('section', { className: 'chart' },
-        el('h3', {}, title),
-        el('p', { className: 'text-secondary' }, unit),
-        ...hasData
-            ? [el('div', { className: 'chart-canvas' }, canvas), table(title, heads, rows, format)]
-            : [el('p', { className: 'mb-0' }, empty)]));
+        el('h3', {}, title), el('p', { className: 'text-secondary' }, unit), ...figures));
+}
+
+function draw(title, settings) {
+    return new Chart(el('canvas', { role: 'img', 'aria-label': `Gráfico: ${title}` }), settings).canvas;
 }
 
 function table(title, [name, figure], rows, format) {
