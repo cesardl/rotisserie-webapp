@@ -10,7 +10,7 @@ Digital platform for a Peruvian pollería, the restaurant of the *pollo a la bra
 - **The administrator** maintains categories, products, options and prices, hides what is not on sale, and sees every
   order.
 
-It replaces an academic App Engine application, which stays in the Git history up to commit `25c22e7`.
+It replaces an academic App Engine application, which stays in the Git history up to commit `ccad2a0`.
 
 **Stack:** Java 21, Spring Boot 4.2.1 (Web MVC, Data JPA, Security, Validation), PostgreSQL 18, Flyway, and pages in
 HTML, CSS and JavaScript modules with Bootstrap 5. There is no Node tooling: Maven builds everything.
