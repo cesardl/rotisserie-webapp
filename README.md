@@ -1,5 +1,8 @@
 # Pollería
 
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=org.sanmarcux.polleria&metric=alert_status)](https://sonarcloud.io/dashboard?id=org.sanmarcux.polleria)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=org.sanmarcux.polleria&metric=coverage)](https://sonarcloud.io/component_measures?id=org.sanmarcux.polleria&metric=coverage)
+
 Digital platform for a Peruvian pollería, the restaurant of the *pollo a la brasa*. Release 1 covers:
 
 - **Visitors** browse the menu, with the sizes and prices of each product.
