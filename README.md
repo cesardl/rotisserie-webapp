@@ -3,17 +3,18 @@
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=org.sanmarcux.polleria&metric=alert_status)](https://sonarcloud.io/dashboard?id=org.sanmarcux.polleria)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=org.sanmarcux.polleria&metric=coverage)](https://sonarcloud.io/component_measures?id=org.sanmarcux.polleria&metric=coverage)
 
-Digital platform for a Peruvian pollería, the restaurant of the *pollo a la brasa*. Release 1 covers:
+Digital platform for a Peruvian pollería, the restaurant of the *pollo a la brasa*:
 
 - **Visitors** browse the menu, with the sizes and prices of each product.
-- **Customers** register, build an order, send it and review their past orders and their own data.
-- **The administrator** maintains categories, products, options and prices, hides what is not on sale, and sees every
-  order.
+- **Customers** register, build an order, send it and follow its status. They can reject it before paying, and review their
+  past orders and their own data.
+- **The administrator** starts on a dashboard with six charts of the orders. They take each order from received to paid, or
+  reject it, maintain categories, products, options and prices, and hide what is not on sale.
 
 It replaces an academic App Engine application, which stays in the Git history up to commit `ccad2a0`.
 
 **Stack:** Java 21, Spring Boot 4.2.1 (Web MVC, Data JPA, Security, Validation), PostgreSQL 18, Flyway, and pages in
-HTML, CSS and JavaScript modules with Bootstrap 5. There is no Node tooling: Maven builds everything.
+HTML, CSS and JavaScript modules with Bootstrap 5 and Chart.js. There is no Node tooling: Maven builds everything.
 
 ## Run it
 
@@ -109,4 +110,5 @@ script has changed. More in [docs/database.md](docs/database.md).
 - [Architecture](docs/architecture.md): modules, rules between them, security and pages
 - [Database](docs/database.md): tables, constraints, migrations and what became of the old schema
 - [API](docs/api.md): sessions and errors. The endpoints are at <http://localhost:8286/swagger-ui/index.html>
+- [Postman](docs/postman.md): every request, ready to import and try
 - [Decisions](docs/adr/): why it is built this way

@@ -5,15 +5,18 @@ import { el } from './dom.js';
 
 const LINKS = {
     ADMIN: [
-        ['/admin/orders.html', 'Pedidos'], ['/admin/products.html', 'Productos'],
-        ['/admin/categories.html', 'Categorías']],
+        ['/admin/dashboard.html', 'Panel'], ['/admin/orders.html', 'Pedidos'],
+        ['/admin/products.html', 'Productos'], ['/admin/categories.html', 'Categorías']],
     CUSTOMER: [['/orders.html', 'Mis pedidos'], ['/profile.html', 'Mis datos']],
     ANONYMOUS: [['/login.html', 'Ingresar'], ['/register.html', 'Crear cuenta']],
 };
 
 /** Fills the header and the footer that every page shares. */
 export function showLayout() {
-    const nav = el('nav', { className: 'd-flex flex-wrap align-items-center column-gap-3', 'aria-label': 'Principal' });
+    const nav = el('nav', {
+        // On a phone, the five links of the administrator only fit in one line with the smaller gap.
+        className: 'd-flex flex-wrap align-items-center column-gap-2 column-gap-md-3', 'aria-label': 'Principal',
+    });
     document.getElementById('site-header').append(el('div', { className: 'container' },
         el('a', { className: 'brand', href: '/' }, 'La Pollería'), nav));
     document.getElementById('site-footer').append(el('div', { className: 'container' },

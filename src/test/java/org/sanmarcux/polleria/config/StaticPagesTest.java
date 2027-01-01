@@ -3,6 +3,7 @@ package org.sanmarcux.polleria.config;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -14,6 +15,7 @@ import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
+import org.sanmarcux.polleria.Accounts;
 import org.sanmarcux.polleria.IntegrationTest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
@@ -65,8 +67,16 @@ class StaticPagesTest {
     }
 
     @Test
-    void theRootIsTheHomePage() throws Exception {
-        mvc.perform(get("/")).andExpect(forwardedUrl("index.html"));
+    void visitorsAndCustomersStartOnTheMenu() throws Exception {
+        mvc.perform(get("/")).andExpect(forwardedUrl("/index.html"));
+        mvc.perform(get("/").session(Accounts.customer(mvc, "ana@example.com")))
+                .andExpect(forwardedUrl("/index.html"));
+    }
+
+    @Test
+    void theAdministratorStartsOnTheDashboard() throws Exception {
+        mvc.perform(get("/").session(Accounts.administrator(mvc, "admin@example.com")))
+                .andExpect(redirectedUrl("/admin/dashboard.html"));
     }
 
     private static List<String> pages() throws Exception {

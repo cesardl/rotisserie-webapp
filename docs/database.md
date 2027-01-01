@@ -27,7 +27,10 @@ erDiagram
 | `orders` | Customer, status, total, dates | Total above 0 |
 | `order_item` | Variant, quantity, and a copy of the names and price | Quantity above 0; subtotal = price × quantity |
 
-- Amounts are `NUMERIC`, in soles. Dates are `TIMESTAMP WITH TIME ZONE`.
+- Amounts are `NUMERIC`, in soles.
+- Dates are `TIMESTAMP WITH TIME ZONE`, which stores exact moments. The local database shows them in Peru time.
+- The status of an order is `RECEIVED`, `PROCESSING`, `DELIVERED`, `PAID` or `REJECTED`. The code decides
+  [which can follow which](architecture.md#order-statuses).
 - An item is on the menu when it, its category and at least one of its variants are active.
 - The menu is never deleted, only deactivated, because orders refer to it.
 - `app_user` and `orders` have those names because `user` and `order` are reserved words.

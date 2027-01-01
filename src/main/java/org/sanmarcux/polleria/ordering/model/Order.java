@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.sanmarcux.polleria.shared.exception.ConflictException;
 
 /** Customers and variants belong to other modules, so they are referenced only by id. */
 @Entity
@@ -55,6 +56,15 @@ public class Order {
         var item = new OrderItem(this, variantId, itemName, variantName, unitPrice, quantity);
         items.add(item);
         totalAmount = totalAmount.add(item.getSubtotal());
+    }
+
+    /** The only way to change the status, so nobody can skip a step. */
+    public void changeTo(OrderStatus next) {
+        if (!status.canBecome(next)) {
+            throw new ConflictException(
+                    "Este pedido no puede pasar a ese estado. Actualiza la página para ver el actual.");
+        }
+        status = next;
     }
 
     public Long getId() {

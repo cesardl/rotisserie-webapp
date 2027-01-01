@@ -4,12 +4,15 @@ import java.util.List;
 import java.util.stream.Collectors;
 import org.sanmarcux.polleria.customer.service.CustomerService;
 import org.sanmarcux.polleria.ordering.dto.CustomerOrder;
+import org.sanmarcux.polleria.ordering.dto.OrderDetails;
 import org.sanmarcux.polleria.ordering.model.Order;
+import org.sanmarcux.polleria.ordering.model.OrderStatus;
 import org.sanmarcux.polleria.ordering.repository.OrderRepository;
+import org.sanmarcux.polleria.shared.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** The orders of every customer, only to look at them. Customers go through {@link OrderService}. */
+/** The orders of every customer, to look at them and change their status. Customers go through {@link OrderService}. */
 @Service
 @Transactional(readOnly = true)
 public class OrderAdministrationService {
@@ -29,5 +32,12 @@ public class OrderAdministrationService {
         return all.stream()
                 .map(order -> new CustomerOrder(OrderService.details(order), contacts.get(order.getCustomerId())))
                 .toList();
+    }
+
+    @Transactional
+    public OrderDetails changeStatus(long id, OrderStatus status) {
+        var order = orders.findLockedById(id).orElseThrow(() -> new NotFoundException("Ese pedido no existe."));
+        order.changeTo(status);
+        return OrderService.details(order);
     }
 }

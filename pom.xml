@@ -24,6 +24,7 @@
         <argLine>-XX:TieredStopAtLevel=1</argLine>
         <bootstrap.version>5.3.8</bootstrap.version>
         <rubik.version>5.0.19</rubik.version>
+        <chartjs.version>4.6.4</chartjs.version>
         <springdoc.version>3.3.1</springdoc.version>
 
         <!-- SonarQube Cloud, read by "mvn sonar:sonar". For a local SonarQube server, add
@@ -86,6 +87,19 @@
             <artifactId>fontsource-variable__rubik</artifactId>
             <version>${rubik.version}</version>
             <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars.npm</groupId>
+            <artifactId>chart.js</artifactId>
+            <version>${chartjs.version}</version>
+            <scope>runtime</scope>
+            <exclusions>
+                <!-- The file that the dashboard loads already contains it. -->
+                <exclusion>
+                    <groupId>org.webjars.npm</groupId>
+                    <artifactId>kurkle__color</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <!-- Lets the pages use /webjars/bootstrap/... without a version. -->
         <dependency>
